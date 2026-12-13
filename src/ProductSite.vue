@@ -1,37 +1,421 @@
 <template>
-  <a class="skip" :href="link ? '#features' : '#library'">Skip to features</a>
-  <header>
-    <a class="brand" href="/"
-      ><img src="/assets/logo.png" width="38" height="38" alt="" />Streamarr</a
-    >
-    <nav v-if="!link" class="tour" aria-label="Feature tour">
-      <a href="#library">Library</a>
-      <a href="#gaming">Gaming</a>
-      <a href="#automation">Automation</a>
-      <a href="#sharing">Watch together</a>
-    </nav>
-    <nav aria-label="Main">
-      <a v-if="link" href="#pricing">Pricing</a>
-      <a v-else href="/link/" aria-label="Streamarr Link">Link</a>
-      <a href="/docs/">Docs</a>
-      <a class="github" :href="repo">GitHub ↗</a>
-      <a class="outline" href="/#install">Install</a>
-    </nav>
+  <a class="skip" href="#content">Skip to content</a>
+  <header ref="header" @keydown.esc="dismiss" @focusout="leave">
+    <div class="bar" @click="follow">
+      <a class="brand" :href="root"
+        ><img :src="root + 'assets/logo.png'" width="38" height="38" alt="" />Streamarr</a
+      >
+      <nav aria-label="Main">
+        <details ref="features" @toggle="expanded = $event.target.open">
+          <summary aria-controls="destinations">
+            <span class="wide">Features <QIcon :name="mdiChevronDown" /></span>
+            <span class="compact"
+              ><QIcon :name="expanded ? mdiClose : mdiMenu" /><span class="sr-only"
+                >Menu</span
+              ></span
+            >
+          </summary>
+          <div class="destinations" id="destinations">
+            <a
+              v-for="[anchor, title, icon] in sections"
+              :key="anchor"
+              :href="root + '#' + anchor"
+              :aria-current="page === 'home' && active === anchor ? 'location' : undefined"
+            >
+              <QIcon :name="icon" />{{ title }}
+            </a>
+            <div class="compact extra">
+              <a :href="root" :aria-current="page === 'home' ? 'page' : undefined">Home</a>
+              <a :href="root + 'apps/'" :aria-current="page === 'apps' ? 'page' : undefined"
+                >Apps</a
+              >
+              <a :href="root + 'link/'" :aria-current="page === 'link' ? 'page' : undefined"
+                >Streamarr Link</a
+              >
+
+              <a :href="root + 'docs/'">Documentation</a>
+              <a :href="root + 'link/#pricing'">Link pricing</a>
+              <a :href="repo">GitHub ↗</a>
+            </div>
+          </div>
+        </details>
+        <a class="wide" :href="root + 'apps/'" :aria-current="page === 'apps' ? 'page' : undefined"
+          >Apps</a
+        >
+        <a class="wide" :href="root + 'link/'" :aria-current="page === 'link' ? 'page' : undefined"
+          >Streamarr Link</a
+        >
+        <a class="wide" :href="root + 'docs/'">Docs</a>
+      </nav>
+      <div class="tools">
+        <a class="wide" :href="repo">GitHub ↗</a>
+        <a class="install" :href="root + '#install'">Install server</a>
+      </div>
+    </div>
   </header>
-  <Link v-if="link" />
+  <div class="waves" aria-hidden="true">
+    <svg viewBox="0 0 1600 700" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="tide">
+          <stop stop-color="#2168ff" stop-opacity="0" />
+          <stop offset=".43" stop-color="#19c9ff" />
+          <stop offset=".72" stop-color="#5360ff" />
+          <stop offset="1" stop-color="#a265ff" />
+        </linearGradient>
+      </defs>
+      <path
+        v-for="i in 31"
+        :key="i"
+        :d="`M0 ${515 + i * 3} C480 ${850 - i * 11} 600 ${260 + i * 12} 965 ${395 + i * 5} S1370 ${400 + i * 9} 1660 ${16 + i * 7}`"
+        fill="none"
+        stroke="url(#tide)"
+        stroke-width="1"
+        :opacity="0.46 - i * 0.013"
+      />
+    </svg>
+  </div>
+  <Link v-if="page === 'link'" />
+  <Apps v-else-if="page === 'apps'" />
   <Home v-else />
   <footer>
-    <span>Streamarr · MIT</span>
-    <a v-if="link" href="/">Home</a>
-    <a v-else href="/link/">Streamarr Link</a>
-    <a :href="repo">GitHub ↗</a>
-    <a href="/assets/screenshots/credits/">Media credits</a>
-    <a :href="repo + '/issues'">Report an issue</a>
+    <a class="brand" :href="root"
+      ><img :src="root + 'assets/logo.png'" width="30" height="30" alt="" />Streamarr</a
+    >
+    <div v-for="group in footer" :key="group.title">
+      <strong>{{ group.title }}</strong>
+      <a v-for="[title, url] in group.links" :key="url" :href="url">{{ title }}</a>
+    </div>
   </footer>
 </template>
 <script setup>
+import { ref, inject, onMounted, onUnmounted } from 'vue'
+import { QIcon } from 'quasar'
+import {
+  mdiMenu,
+  mdiClose,
+  mdiChevronDown,
+  mdiMovieOpenOutline,
+  mdiGamepadVariantOutline,
+  mdiCloudDownloadOutline,
+  mdiCogOutline,
+  mdiAccountGroupOutline,
+} from '@quasar/extras/mdi-v7'
 import Home from './ProductHome.vue'
 import Link from './ProductLink.vue'
-defineProps({ link: Boolean })
+import Apps from './ProductApps.vue'
+const props = defineProps({ page: String })
+const root = inject('siteRoot')
 const repo = 'https://github.com/luebke-dev/streamarr'
+const sections = [
+  ['gaming', 'Game streaming', mdiGamepadVariantOutline],
+  ['smart-play', 'On-demand downloads', mdiCloudDownloadOutline],
+  ['library', 'Media library', mdiMovieOpenOutline],
+  ['automation', 'Library automation', mdiCogOutline],
+  ['sharing', 'Watch together', mdiAccountGroupOutline],
+]
+const footer = [
+  {
+    title: 'Streamarr',
+    links: [
+      ['Features', root + '#library'],
+      ['Apps', root + 'apps/'],
+      ['Install server', root + '#install'],
+    ],
+  },
+  {
+    title: 'Streamarr Link',
+    links: [
+      ['Overview', root + 'link/'],
+      ['Pilot & pricing', root + 'link/#pricing'],
+      ['Self-hosting', root + 'link/#install'],
+    ],
+  },
+  {
+    title: 'Resources',
+    links: [
+      ['Documentation', root + 'docs/'],
+      ['Media credits', root + 'assets/screenshots/credits/'],
+      ['GitHub ↗', repo],
+      ['Report an issue ↗', repo + '/issues'],
+    ],
+  },
+]
+const header = ref(null)
+const features = ref(null)
+const expanded = ref(false)
+const active = ref('')
+function dismiss() {
+  if (features.value.open) {
+    features.value.open = false
+    features.value.querySelector('summary').focus()
+  }
+}
+function follow(event) {
+  if (event.target.closest('a')) features.value.open = false
+}
+function leave(event) {
+  if (!features.value.contains(event.relatedTarget)) features.value.open = false
+}
+function outside(event) {
+  if (!header.value.contains(event.target)) features.value.open = false
+}
+let targets = []
+function track() {
+  active.value = targets.findLast((el) => el.getBoundingClientRect().top <= 112)?.id || ''
+}
+onMounted(() => {
+  document.addEventListener('pointerdown', outside)
+  if (props.page === 'home') {
+    targets = [...document.querySelectorAll('main section[id],#smart-play')]
+    track()
+    window.addEventListener('scroll', track, { passive: true })
+  }
+})
+onUnmounted(() => {
+  document.removeEventListener('pointerdown', outside)
+  window.removeEventListener('scroll', track)
+})
 </script>
+<style scoped>
+.sr-only {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.waves {
+  position: absolute;
+  inset: 74px 0 auto;
+  z-index: -1;
+  height: min(50vw, 745px);
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 52% 62% at 75% 48%, #2545bf57, transparent),
+    radial-gradient(ellipse 36% 45% at 56% 65%, #00baff28, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 20%, #000 82%, transparent);
+}
+.waves svg {
+  width: 100%;
+  height: 100%;
+}
+@media (max-width: 850px) {
+  .waves {
+    top: 360px;
+    height: 68vw;
+  }
+}
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #070a13ed;
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid #ffffff12;
+}
+.bar,
+.brand,
+nav,
+.tools,
+.wide,
+.install,
+summary,
+.destinations a {
+  display: flex;
+  align-items: center;
+}
+.bar {
+  margin: auto;
+  width: var(--width);
+  min-height: 76px;
+  gap: clamp(2rem, 6vw, 6rem);
+}
+.brand {
+  gap: 0.63rem;
+  font-weight: 750;
+  font-size: 1.42rem;
+  letter-spacing: -0.055em;
+  color: white;
+}
+nav,
+.tools {
+  gap: clamp(1.25rem, 2.4vw, 2.5rem);
+  color: #c3cade;
+  font-size: 0.94rem;
+}
+.tools {
+  margin-left: auto;
+}
+.wide,
+.install,
+summary {
+  gap: 0.45rem;
+  min-height: 44px;
+  font-weight: 560;
+}
+.install {
+  background: #f0f6ff;
+  color: #08101f;
+  border-radius: 0.72rem;
+  padding: 0 1.15rem;
+  gap: 0.7rem;
+  font-weight: 660;
+}
+.install:hover {
+  background: #a7d5ff;
+  color: #080e1f;
+}
+.q-icon {
+  font-size: 1.3em;
+}
+summary {
+  list-style: none;
+  cursor: pointer;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary:hover,
+details[open] summary,
+a[aria-current] {
+  color: #87caff;
+}
+details[open] summary .wide .q-icon {
+  transform: rotate(180deg);
+}
+details {
+  position: relative;
+}
+.destinations {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: -1rem;
+  min-width: 17rem;
+  background: #111725;
+  border: 1px solid #ffffff21;
+  border-radius: 1rem;
+  padding: 0.55rem;
+  box-shadow: 0 16px 40px #0007;
+  max-height: calc(100dvh - 92px);
+  overflow: auto;
+}
+.destinations a {
+  gap: 0.85rem;
+  padding: 0.75rem;
+  border-radius: 0.6rem;
+  font-weight: 550;
+  min-height: 44px;
+}
+.destinations a:hover,
+.destinations a:focus-visible {
+  background: #82c3ff15;
+  color: white;
+}
+.destinations .q-icon {
+  color: #8bcfff;
+}
+.compact {
+  display: none;
+}
+footer {
+  display: grid;
+  grid-template-columns: 2fr repeat(3, 1fr);
+  align-items: start;
+  gap: 2rem;
+  padding: 3rem 0;
+  color: #a8b4cb;
+  font-size: 0.9rem;
+}
+footer strong {
+  display: block;
+  color: white;
+  margin-bottom: 0.6rem;
+}
+footer div a {
+  display: block;
+  padding: 0.38rem 0;
+  font-weight: 480;
+}
+@media (max-width: 990px) {
+  .wide {
+    display: none;
+  }
+  .bar {
+    min-height: 64px;
+    gap: 0.7rem;
+  }
+  nav {
+    order: 3;
+  }
+  details {
+    position: static;
+  }
+  .compact {
+    display: flex;
+  }
+  summary {
+    justify-content: center;
+    width: 44px;
+  }
+  summary .q-icon {
+    font-size: 1.62rem;
+  }
+  .destinations {
+    top: calc(100% + 4px);
+    left: auto;
+    right: 4.5%;
+    width: min(91%, 23rem);
+    min-width: 0;
+    max-height: calc(100dvh - 80px);
+  }
+  .extra {
+    flex-wrap: wrap;
+    border-top: 1px solid #ffffff17;
+    padding-top: 0.45rem;
+    margin-top: 0.35rem;
+  }
+  .extra a {
+    width: 50%;
+    font-size: 0.87rem;
+  }
+  .install {
+    min-height: 40px;
+    padding: 0 0.9rem;
+  }
+  .brand {
+    font-size: 1.22rem;
+    gap: 0.4rem;
+  }
+  .brand img {
+    width: 32px;
+    height: 32px;
+  }
+  footer {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+  footer .brand {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 520px) {
+  footer {
+    grid-template-columns: 1fr 1fr;
+  }
+  footer .brand {
+    grid-column: auto;
+  }
+  .bar {
+    gap: 0.3rem;
+  }
+}
+@media (max-width: 360px) {
+  .install {
+    font-size: 0.82rem;
+    padding: 0 0.6rem;
+  }
+  .extra a {
+    padding: 0.5rem;
+  }
+}
+</style>

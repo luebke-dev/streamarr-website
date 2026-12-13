@@ -1,15 +1,15 @@
-// Static Quasar storefront. Both routes render without JavaScript and hydrate independently of the media client.
+// Static Quasar storefront. All routes render without JavaScript and hydrate independently of the media client.
 import { build, createServer } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import { quasar } from '@quasar/vite-plugin'
 import { renderToString } from 'vue/server-renderer'
-import { mkdir, writeFile, readFile } from 'node:fs/promises'
 import { gzipSync } from 'node:zlib'
+import { mkdir, writeFile, readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { resolve } from 'node:path'
 
 const root = fileURLToPath(new URL('.', import.meta.url))
-const out = resolve(root, '../../docs/site')
+const out = resolve(root, '../site')
 const base = 'https://streamarr.luebke.dev/'
 const image = base + 'assets/social-preview.png'
 const routes = [
@@ -18,6 +18,12 @@ const routes = [
     title: 'Streamarr · Self-hosted media server and game streaming',
     description:
       'Self-host movies, TV, music, books and audiobooks with Streamarr. Stream games from one GPU to multiple players, download on demand and automate your library.',
+  },
+  {
+    path: 'apps/',
+    title: 'Streamarr Apps · Browser, Android and desktop',
+    description:
+      'Connect to your server in a browser, build the experimental Android app or download Streamarr Desktop for Linux and Windows.',
   },
   {
     path: 'link/',
@@ -54,8 +60,9 @@ try {
   const { app } = await renderer.ssrLoadModule('/app.js')
   for (const { path, title, description } of routes) {
     const ctx = { req: { headers: {} } }
-    const link = Boolean(path)
-    const html = await renderToString(app(link, ctx), ctx)
+    const page = path.split('/')[0] || 'home'
+    const html = await renderToString(app(page, ctx), ctx)
+    const prefix = path ? '../' : './'
     const url = base + path
     const schema = {
       '@context': 'https://schema.org',
@@ -111,14 +118,14 @@ try {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}</title>
 <link rel="canonical" href="${url}">
-<link rel="icon" href="/assets/favicon.ico">
+<link rel="icon" href="${prefix}assets/favicon.ico">
 ${Object.entries(tags)
   .map(([k, v]) => `<meta ${k.startsWith('og:') ? 'property' : 'name'}="${k}" content="${v}">`)
   .join('\n')}
-${link ? '' : `<script type="application/ld+json">${JSON.stringify(schema)}</script>`}
-<link rel="stylesheet" href="/${style}">
-<script type="module" src="/${script}"></script>
-</head><body class="${link ? 'link-page' : 'home-page'}"><div id="site">${html}</div></body></html>`,
+${page !== 'home' ? '' : `<script type="application/ld+json">${JSON.stringify(schema)}</script>`}
+<link rel="stylesheet" href="${prefix}${style}">
+<script type="module" src="${prefix}${script}"></script>
+</head><body data-page="${page}" class="${page}-page"><div id="site">${html}</div></body></html>`,
     )
   }
 } finally {

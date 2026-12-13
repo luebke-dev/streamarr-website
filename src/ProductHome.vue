@@ -1,54 +1,32 @@
 <template>
-  <main>
+  <main id="content">
     <section class="intro">
       <div>
-        <span class="tag">Open source · Self-hosted</span>
-        <h1>One library.<br /><em>Your server.</em></h1>
+        <span class="tag">Open source · Always free to self-host</span>
+        <h1>One server.<br /><em>Endless entertainment.</em></h1>
         <p>
-          Stream media and games from the same server.
-          <a class="link" href="#smart-play">Download on demand</a> right from your library.
+          Stream movies, series, music, books and audiobooks. Play different games at the same time
+          on one GPU.
         </p>
         <div class="actions">
-          <a class="primary" href="demo/"><span aria-hidden="true">▶</span> Try the demo</a>
-          <a class="outline" href="#install">Get Streamarr</a>
+          <a class="primary" href="#install"><QIcon :name="mdiDocker" />Install server</a>
+          <a class="outline" href="apps/">Get apps →</a>
         </div>
-        <small>Explore the film demo without an account.</small>
       </div>
-      <div class="preview">
-        <a href="/assets/screenshots/home.jpg" @click.exact.prevent="show('home', 'Streamarr home')"
-          ><img
-            width="1440"
-            height="910"
-            src="/assets/screenshots/previews/home-800.webp"
-            srcset="
-              assets/screenshots/previews/home-800.webp  800w,
-              assets/screenshots/home.jpg               1440w
-            "
-            sizes="(max-width: 850px) 86vw, 48vw"
-            alt="Streamarr home with Sintel and the Blender film collection"
-            fetchpriority="high"
-        /></a>
-        <img
-          width="824"
-          height="1768"
-          class="phone"
-          src="/assets/screenshots/previews/phone-320.webp"
-          alt="The same library on a phone"
-        />
-      </div>
+      <DeviceScene />
       <div class="library-links" role="group" aria-label="Explore the library">
         <a
           v-for="[title, href, icon] in categories"
           :key="title"
-          :href="href.startsWith('#') ? (href === '#gaming' ? '#gaming' : '#library') : href"
-          @click="select(href)"
+          :href="href"
+          @click.exact="select(href)"
         >
           <svg
             viewBox="0 0 24 24"
             width="22"
             height="22"
             fill="none"
-            stroke="#88d4ff"
+            stroke="currentColor"
             stroke-width="1.7"
             stroke-linejoin="round"
             stroke-linecap="round"
@@ -60,9 +38,63 @@
       </div>
     </section>
 
+    <section id="gaming" aria-labelledby="gaming-title">
+      <div class="gaming-setup">
+        <span class="tag">Game streaming · Lightrays</span>
+        <h2 id="gaming-title">One GPU. <em>Multiple players.</em></h2>
+        <p>
+          Play on your PC while a friend plays a different game on Android. The same server can
+          stream a film to the TV and music to a tablet.
+        </p>
+        <small
+          >Each player gets separate controls. Set session limits to suit your GPU, RAM and
+          resolution.</small
+        >
+        <a class="link" href="apps/">Choose a gaming device →</a>
+      </div>
+      <Gallery
+        ref="gaming"
+        name="Gaming"
+        :shots="gamingShots"
+        guide="user-guide/games/"
+        label="Game streaming guide"
+      />
+    </section>
+    <section class="together" id="smart-play">
+      <a
+        href="assets/screenshots/charge-detail.jpg"
+        @click.exact.prevent="show('charge-detail', 'Movie details')"
+      >
+        <img
+          :src="'assets/screenshots/charge-detail.jpg'"
+          loading="lazy"
+          alt="Charge in the Streamarr movie library"
+        />
+      </a>
+      <div>
+        <span class="tag">Smart Play · On-demand downloads</span>
+        <h2>Missing a title? <em>Press play.</em></h2>
+        <p>
+          Choose a movie, episode or song. Streamarr finds a release and starts playback as soon as
+          the download is ready. Your household can request titles right in the app.
+        </p>
+        <a class="link" href="user-guide/streaming/#smart-play">How Smart Play works →</a>
+        <small
+          >Enable downloads per <a class="link" href="administration/libraries/">library</a> and set
+          <a class="link" href="administration/user-management/">limits for each user</a>.</small
+        >
+      </div>
+    </section>
     <section id="library">
+      <span
+        v-for="name in ['movie', 'series', 'audio', 'reader', 'audiobooks']"
+        :id="name"
+        :key="name"
+        class="anchor"
+        aria-hidden="true"
+      ></span>
       <span class="tag">Media library</span>
-      <h2>One search. <em>Your whole collection.</em></h2>
+      <h2>Your whole library <em>in one search.</em></h2>
       <p>
         Search movies, series, music, books and audiobooks together. Follow actors and artists,
         build lists and pick up where you left off on another device.
@@ -74,73 +106,6 @@
         guide="user-guide/dashboard/"
         label="Explore the home screen"
       />
-      <div class="shared" id="smart-play">
-        <div>
-          <span class="tag">Smart Play · On-demand downloads</span>
-          <h3>Missing from your server? <em>Just press play.</em></h3>
-          <p>
-            Pick a movie, a TV episode or a song. Streamarr finds a matching release, downloads it
-            and starts playback as soon as it’s ready.
-          </p>
-          <a class="link" href="user-guide/streaming/#smart-play">See how Smart Play works →</a>
-        </div>
-        <div>
-          <h3>No separate request app.</h3>
-          <p>
-            Your household can get movies, TV shows and music directly in Streamarr. There’s no need
-            to run Jellyseerr or add each title by hand.
-          </p>
-          <small
-            >Enable downloads per <a class="link" href="administration/libraries/">library</a> and
-            set
-            <a class="link" href="administration/user-management/">limits for each user</a>.</small
-          >
-        </div>
-      </div>
-    </section>
-    <section id="gaming" aria-labelledby="gaming-title">
-      <span class="tag">Game streaming · Lightrays</span>
-      <h2 id="gaming-title">One server. <em>Play, watch and listen.</em></h2>
-      <p>
-        Launch a game from your library and play in the browser, on desktop or on Android. Multiple
-        people can play different games at the same time.
-      </p>
-      <Gallery
-        ref="gaming"
-        name="Gaming"
-        :shots="gamingShots"
-        guide="user-guide/games/"
-        label="Game streaming guide"
-      />
-      <p class="link-note">
-        Playing away from home?
-        <a class="link" href="link/"
-          >See how Streamarr Link helps when a direct connection fails →</a
-        >
-      </p>
-      <div class="shared gaming-setup">
-        <div>
-          <span class="tag">Shared GPU &amp; RAM</span>
-          <h3>Shared hardware. <em>Separate sessions.</em></h3>
-          <p>
-            Play on your PC while a friend plays a different game on their phone. You each have your
-            own controls, and the same server can stream a movie to the TV and music to a tablet.
-          </p>
-          <small
-            >Capacity depends on the games, resolution and hardware. You can set session limits for
-            the server and each user.</small
-          >
-        </div>
-        <div
-          class="streams"
-          role="img"
-          aria-label="One Streamarr server serving a game library on a PC, live gameplay on a phone, a film on a TV and an album on a tablet"
-        >
-          <div v-for="[device, shot] in devices" :key="device" class="device" :class="device">
-            <img :src="'/assets/screenshots/previews/' + shot + '.webp'" loading="lazy" alt="" />
-          </div>
-        </div>
-      </div>
     </section>
     <section class="automation" id="automation">
       <div>
@@ -175,11 +140,9 @@
     </section>
     <section id="sharing">
       <div class="together">
-        <a
-          href="/assets/screenshots/party.jpg"
-          @click.exact.prevent="show('party', 'Watch parties')"
+        <a href="assets/screenshots/party.jpg" @click.exact.prevent="show('party', 'Watch parties')"
           ><img
-            src="/assets/screenshots/previews/party-800.webp"
+            :src="'assets/screenshots/previews/party-800.webp'"
             width="1360"
             height="840"
             alt="Creating a watch party and choosing who can control playback"
@@ -210,6 +173,17 @@
         >
       </div>
     </section>
+    <section class="link-invite">
+      <div>
+        <span class="tag">Streamarr Link · Optional</span>
+        <h2>Take your server <em>with you.</em></h2>
+        <p>
+          Support Streamarr with managed remote access, game relays and database backups. Your media
+          stays on your server. Self-hosting remains free.
+        </p>
+      </div>
+      <a class="outline" href="link/">Explore Link and pricing →</a>
+    </section>
     <section id="install">
       <span class="tag">Docker Compose · Preview</span>
       <h2>Start with a Linux server.</h2>
@@ -229,25 +203,17 @@ docker compose up -d --wait --wait-timeout 300</code></pre>
         <a class="outline" href="getting-started/quick-start/">First library →</a>
       </div>
       <p class="download">
-        <a
-          class="link"
-          href="https://github.com/luebke-dev/streamarr/releases/tag/desktop-preview-2026.2.1-4"
-          >Download Desktop Preview 4</a
-        >
-        · Linux and Windows
+        <a class="link" href="apps/">Get the apps for your devices →</a>
       </p>
-      <small
-        >For Windows,
-        <a class="link" href="user-guide/desktop/#windows">install GStreamer and mpv</a> before
-        launching Streamarr.</small
-      >
     </section>
   </main>
   <Viewer ref="viewer" :shot="single" />
 </template>
 <script setup>
-import { ref } from 'vue'
-import { copyToClipboard } from 'quasar'
+import { ref, onMounted, onUnmounted } from 'vue'
+import { mdiDocker } from '@quasar/extras/mdi-v7'
+import { QIcon, copyToClipboard } from 'quasar'
+import DeviceScene from './DeviceScene.vue'
 import Gallery from './ProductGallery.vue'
 import Viewer from './ProductViewer.vue'
 
@@ -263,8 +229,17 @@ function show(file, title) {
 }
 function select(href) {
   if (href === '#gaming') gaming.value.select('games')
-  else if (href.startsWith('#')) library.value.select(href.slice(1))
+  else if (href === '#audiobooks') library.value.select('reader')
+  else if (libraryShots.some(([key]) => '#' + key === href)) library.value.select(href.slice(1))
 }
+function syncCategory() {
+  select(location.hash)
+}
+onMounted(() => {
+  syncCategory()
+  window.addEventListener('hashchange', syncCategory)
+})
+onUnmounted(() => window.removeEventListener('hashchange', syncCategory))
 async function copy() {
   try {
     await copyToClipboard(commands.value.textContent)
@@ -292,15 +267,9 @@ const categories = [
   ['Books', '#reader', 'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14'],
   [
     'Audiobooks',
-    'user-guide/books/#audiobooks',
+    '#audiobooks',
     'M3 15v-3a9 9 0 0 1 18 0v3 M3 14h4v7H5a2 2 0 0 1-2-2z M21 14h-4v7h2a2 2 0 0 0 2-2z',
   ],
-]
-const devices = [
-  ['television', 'sintel-800'],
-  ['monitor', 'games-800'],
-  ['tablet', 'audio-320'],
-  ['handset', 'rdr-android-touch-320'],
 ]
 const libraryShots = [
   [

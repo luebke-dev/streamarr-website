@@ -1,27 +1,23 @@
 <template>
-  <main>
+  <main id="content">
     <section class="intro">
       <div>
         <span class="tag">Optional service · In development</span>
         <h1>Streamarr <em>Link</em></h1>
         <p>
-          Reach your library away from home, relay game streams and back up your settings and watch
-          history. Your optional subscription helps pay for relay servers and supports Streamarr
-          development.
+          Access your server from anywhere, relay game streams and protect your settings with
+          encrypted backups. Your subscription supports Streamarr development.
         </p>
-        <p class="promise">
-          Streamarr will always be free to self-host, with every feature included. No Link account
-          required.
-        </p>
+        <p class="promise">All Streamarr features will always be free to self-host.</p>
         <div class="actions">
-          <a class="primary" href="#features">Explore Link</a>
-          <a class="outline" href="#pricing">Pilot &amp; pricing</a>
+          <a class="primary" href="#pricing">Pilot &amp; pricing</a>
+          <a class="outline" href="#features">Explore Link</a>
         </div>
       </div>
       <figure>
         <div class="phone-screen">
           <img
-            src="/assets/screenshots/previews/rdr-android-touch-800.webp"
+            :src="'../assets/screenshots/previews/rdr-android-touch-800.webp'"
             alt="A game streaming from a home server to the Streamarr Android app with touch controls"
             fetchpriority="high"
           />
@@ -35,7 +31,7 @@
     <section id="features" class="automation">
       <div>
         <span class="tag">Gaming relay</span>
-        <h2>When the network <em>gets in the way.</em></h2>
+        <h2>Play <em>away from home.</em></h2>
         <p>
           Your server still runs the game. If your phone can reach Streamarr but the network blocks
           a direct game stream, Link can relay the traffic between them.
@@ -57,7 +53,7 @@
         </li>
       </ol>
     </section>
-    <section class="roadmap">
+    <section class="roadmap" id="services">
       <div>
         <span class="tag">Preview · Remote access</span>
         <h3>Your library away from home</h3>
@@ -118,8 +114,8 @@
         Link. You only pay for infrastructure or third-party services you choose.
       </p>
       <div class="actions">
-        <a class="primary" href="/#install">Install Streamarr</a>
-        <a class="outline" href="/getting-started/installation/#your-own-turn-server"
+        <a class="primary" href="../#install">Install Streamarr</a>
+        <a class="outline" href="../getting-started/installation/#your-own-turn-server"
           >Use your own TURN server</a
         >
       </div>

@@ -22,11 +22,12 @@
   </q-dialog>
 </template>
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, inject, ref } from 'vue'
 const props = defineProps({ shot: Array, count: Number, index: Number })
 const emit = defineEmits(['advance'])
 const open = ref(false)
-const url = computed(() => '/assets/screenshots/' + props.shot[0] + '.jpg')
+const root = inject('siteRoot')
+const url = computed(() => root + 'assets/screenshots/' + props.shot[0] + '.jpg')
 function swipe({ direction }) {
   emit('advance', direction === 'left' ? 1 : -1)
 }
