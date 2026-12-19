@@ -35,6 +35,7 @@
 
               <a :href="root + 'docs/'">Documentation</a>
               <a :href="root + 'link/#pricing'">Link pricing</a>
+              <a :href="discord">Discord ↗</a>
               <a :href="repo">GitHub ↗</a>
             </div>
           </div>
@@ -48,6 +49,7 @@
         <a class="wide" :href="root + 'docs/'">Docs</a>
       </nav>
       <div class="tools">
+        <a class="wide" :href="discord">Discord ↗</a>
         <a class="wide" :href="repo">GitHub ↗</a>
         <a class="install" :href="root + '#install'">Install server</a>
       </div>
@@ -106,6 +108,7 @@ import Apps from './ProductApps.vue'
 const props = defineProps({ page: String })
 const root = inject('siteRoot')
 const repo = 'https://github.com/luebke-dev/streamarr'
+const discord = 'https://discord.gg/q2fNSBRNFC'
 const sections = [
   ['gaming', 'Game streaming', mdiGamepadVariantOutline],
   ['smart-play', 'On-demand downloads', mdiCloudDownloadOutline],
@@ -135,6 +138,7 @@ const footer = [
     links: [
       ['Documentation', root + 'docs/'],
       ['Media credits', root + 'assets/screenshots/credits/'],
+      ['Discord ↗', discord],
       ['GitHub ↗', repo],
       ['Report an issue ↗', repo + '/issues'],
     ],
