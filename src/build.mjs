@@ -4,7 +4,7 @@ import vue from '@vitejs/plugin-vue'
 import { quasar } from '@quasar/vite-plugin'
 import { renderToString } from 'vue/server-renderer'
 import { gzipSync } from 'node:zlib'
-import { mkdir, writeFile, readFile } from 'node:fs/promises'
+import { copyFile, mkdir, writeFile, readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { resolve } from 'node:path'
 
@@ -140,3 +140,13 @@ for (const { path } of routes) {
 }
 await writeFile(map, xml)
 await writeFile(map + '.gz', gzipSync(xml))
+
+// Only inject into published pages, including the guides. Skip errors and previews.
+await copyFile(resolve(root, 'analytics.js'), resolve(out, 'assets/analytics.js'))
+const counter = '<script defer src="/assets/analytics.js"></script>'
+for (const [, url] of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+  if (!url.startsWith(base)) continue
+  const path = resolve(out, '.' + new URL(url).pathname, 'index.html')
+  const html = await readFile(path, 'utf8')
+  if (!html.includes(counter)) await writeFile(path, html.replace('</head>', counter + '</head>'))
+}

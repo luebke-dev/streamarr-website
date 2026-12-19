@@ -42,7 +42,9 @@ descriptions = set()
 for loc in ET.parse(site / "sitemap.xml").iterfind(".//{*}loc"):
     url = loc.text
     assert url.startswith(base), url
-    head = Head(site / url.removeprefix(base) / "index.html")
+    page = site / url.removeprefix(base) / "index.html"
+    assert page.read_text().count('src="/assets/analytics.js"') == 1, url
+    head = Head(page)
     tags = head.tags
     assert url == tags["canonical"] == tags["og:url"], url
     assert tags["og:title"] == tags["twitter:title"] and "Streamarr" in tags["og:title"], url
