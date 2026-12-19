@@ -50,6 +50,7 @@ function preview(client) {
   shot.value = [client.shot, client.title, null, client.alt]
   viewer.value.show()
 }
+const releases = 'https://github.com/luebke-dev/streamarr/releases'
 const clients = [
   {
     id: 'browser',
@@ -68,10 +69,10 @@ const clients = [
     id: 'android',
     icon: mdiAndroid,
     title: 'Android',
-    status: 'Experimental · Build from source',
+    status: 'Beta · Direct or Firebase',
     copy: 'Play with touch controls or a gamepad while a show runs in the corner. Save movies and episodes offline if your account allows downloads.',
-    href: 'https://github.com/luebke-dev/streamarr/tree/main/frontend/native/android#debug-build',
-    action: 'Build the Android app',
+    href: releases,
+    action: 'Get the signed APK',
     guide: '../user-guide/games/',
     label: 'Gaming guide',
     shot: 'rdr-android-pip',
@@ -81,10 +82,10 @@ const clients = [
     id: 'desktop',
     icon: mdiMonitor,
     title: 'Desktop',
-    status: 'Linux & Windows · Preview 4',
+    status: 'Linux & Windows · Beta',
     copy: 'Use a controller in couch mode or play high-bitrate video with mpv. On Windows, install GStreamer and mpv before opening the app.',
-    href: 'https://github.com/luebke-dev/streamarr/releases/tag/desktop-preview-2026.2.1-4',
-    action: 'Download preview',
+    href: releases,
+    action: 'Get desktop installers',
     guide: '../user-guide/desktop/#installation',
     label: 'Setup guide',
     shot: 'games',
