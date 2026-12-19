@@ -9,16 +9,22 @@ if (
   window.top === window
 ) {
   const count = () => {
-    const endpoint = new URL('https://stats.link.streamarr.luebke.dev/count')
-    endpoint.searchParams.set('p', new URL(canonical).pathname)
+    const page = new URL(canonical)
+    const payload = {
+      website: '8caee7d5-7382-4ba1-a2f0-673049ea94dc',
+      hostname: page.hostname,
+      url: page.pathname,
+    }
     if (document.referrer) {
       const from = new URL(document.referrer)
       if (from.protocol === 'https:' && from.origin !== location.origin) {
-        endpoint.searchParams.set('r', from.origin)
+        payload.referrer = from.origin
       }
     }
-    void fetch(endpoint, {
-      mode: 'no-cors',
+    void fetch('https://stats.link.streamarr.luebke.dev/api/send', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ type: 'event', payload }),
       credentials: 'omit',
       cache: 'no-store',
       referrerPolicy: 'no-referrer',

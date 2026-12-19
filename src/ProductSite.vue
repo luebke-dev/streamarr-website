@@ -88,9 +88,9 @@
       <a v-for="[title, url] in group.links" :key="url" :href="url">{{ title }}</a>
     </div>
     <p class="analytics-note">
-      We use self-hosted <a href="https://www.goatcounter.com/help/privacy">GoatCounter</a> to count
-      visits, page views and referring sites without cookies. We keep totals for a year and respect
-      Do Not Track and Global Privacy Control.
+      We use self-hosted <a href="https://umami.is/">Umami</a> to measure visits, page views,
+      referring sites, approximate locations and device types without cookies. We keep analytics for
+      one year and respect Do Not Track and Global Privacy Control.
     </p>
   </footer>
 </template>
