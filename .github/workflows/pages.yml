@@ -31,6 +31,16 @@ jobs:
           node-version: "22"
           cache: yarn
       - run: yarn install --frozen-lockfile
+      - name: Read Streamarr stars
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if count=$(gh api repos/luebke-dev/streamarr --jq '.stargazers_count') && [[ "$count" =~ ^[0-9]+$ ]]; then
+            echo "STREAMARR_GITHUB_STARS=$count" >> "$GITHUB_ENV"
+            echo "Read $count GitHub stars"
+          else
+            echo "::warning::Could not read repository metadata, trying the public API"
+          fi
       - run: ./build.sh
         env:
           STREAMARR_ROOT: streamarr

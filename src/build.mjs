@@ -15,6 +15,8 @@ const repository = 'luebke-dev/streamarr'
 const github = `https://github.com/${repository}`
 // One snapshot for both the static pages and their hydrated navigation.
 async function getStars() {
+  const supplied = process.env.STREAMARR_GITHUB_STARS
+  if (/^\d+$/.test(supplied) && Number.isSafeInteger(Number(supplied))) return Number(supplied)
   try {
     const response = await fetch(`https://api.github.com/repos/${repository}`, {
       headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'streamarr-website' },
