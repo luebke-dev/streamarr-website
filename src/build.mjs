@@ -78,10 +78,14 @@ try {
           operatingSystem: 'Linux',
           installUrl: base + 'getting-started/installation/',
           image,
-          screenshot: base + 'assets/screenshots/home.jpg',
+          screenshot: ['home', 'player', 'books', 'epub'].map(
+            (file) => base + 'assets/screenshots/' + file + '.jpg',
+          ),
           sameAs: 'https://github.com/luebke-dev/streamarr',
           featureList: [
             'Media streaming',
+            'Chapter markers, scene previews and intro skipping',
+            'EPUB reader with synced reading progress',
             'Simultaneous game streams',
             'On-demand downloads',
             'Library automation',

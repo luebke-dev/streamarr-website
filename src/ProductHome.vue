@@ -87,7 +87,7 @@
     </section>
     <section id="library">
       <span
-        v-for="name in ['movie', 'series', 'audio', 'reader', 'audiobooks']"
+        v-for="name in ['movie', 'series', 'audio', 'books', 'reader', 'epub', 'audiobooks']"
         :id="name"
         :key="name"
         class="anchor"
@@ -105,6 +105,20 @@
         :shots="libraryShots"
         guide="user-guide/dashboard/"
         label="Explore the home screen"
+      />
+    </section>
+    <section id="player" aria-labelledby="player-title">
+      <span class="tag">Video player</span>
+      <h2 id="player-title">Jump to <em>the right scene.</em></h2>
+      <p>
+        Preview a scene on the timeline while the film keeps playing. Skip intros and credits
+        automatically or wait for the button and decide each time.
+      </p>
+      <Gallery
+        name="Video player"
+        :shots="playerShots"
+        guide="user-guide/streaming/#player-controls"
+        label="Explore the player controls"
       />
     </section>
     <section class="automation" id="automation">
@@ -229,7 +243,7 @@ function show(file, title) {
 }
 function select(href) {
   if (href === '#gaming') gaming.value.select('games')
-  else if (href === '#audiobooks') library.value.select('reader')
+  else if (href === '#audiobooks' || href === '#reader') library.value.select('books')
   else if (libraryShots.some(([key]) => '#' + key === href)) library.value.select(href.slice(1))
 }
 function syncCategory() {
@@ -264,7 +278,7 @@ const categories = [
     '#gaming',
     'M8 6h8c3 0 4 2 5 7l1 5c0 3-3 3-5 0l-2-2H9l-2 2c-2 3-5 3-5 0l1-5c1-5 2-7 5-7z M6 11h4 M8 9v4 M15 12h.2 M18 10h.2',
   ],
-  ['Books', '#reader', 'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14'],
+  ['Books', '#books', 'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14'],
   [
     'Audiobooks',
     '#audiobooks',
@@ -291,10 +305,36 @@ const libraryShots = [
     'Daft Punk’s Random Access Memories with numbered tracks and durations',
   ],
   [
-    'reader',
-    'Books & audiobooks',
-    'Read EPUBs in the browser. Organize audiobooks by title in Books.',
-    'Search results for Stephen King filtered to Books, with covers for It and The Shining',
+    'books',
+    'Books',
+    'Browse ebooks and audiobooks together. Group your favorites into reading lists.',
+    'Books library with two rows of covers for adventures, mysteries and classic novels',
+  ],
+  [
+    'epub',
+    'Reader',
+    'Read EPUBs in the app. Adjust the type size and pick up on another device.',
+    'Alice’s Adventures in Wonderland in the EPUB reader with an illustration of the White Rabbit',
+  ],
+]
+const playerShots = [
+  [
+    'player',
+    'Chapters',
+    'White ticks mark chapter breaks. Gold marks the intro and purple marks the outro.',
+    'Sintel playing with chapter ticks, a gold intro and a purple outro on the timeline',
+  ],
+  [
+    'player-intro',
+    'Skip intro',
+    'Jump past the opening or hover over the timeline to preview a later scene.',
+    'Skip Intro beside the opening titles and a thumbnail preview of chapter three',
+  ],
+  [
+    'player-outro',
+    'Skip credits',
+    'Skip the closing credits or stay for the last scene.',
+    'The Skip Credits button during the marked outro of Sintel',
   ],
 ]
 const gamingShots = [

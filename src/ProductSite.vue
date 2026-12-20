@@ -102,6 +102,7 @@ import {
   mdiClose,
   mdiChevronDown,
   mdiMovieOpenOutline,
+  mdiPlayCircleOutline,
   mdiGamepadVariantOutline,
   mdiCloudDownloadOutline,
   mdiCogOutline,
@@ -118,6 +119,7 @@ const sections = [
   ['gaming', 'Game streaming', mdiGamepadVariantOutline],
   ['smart-play', 'On-demand downloads', mdiCloudDownloadOutline],
   ['library', 'Media library', mdiMovieOpenOutline],
+  ['player', 'Video player', mdiPlayCircleOutline],
   ['automation', 'Library automation', mdiCogOutline],
   ['sharing', 'Watch together', mdiAccountGroupOutline],
 ]

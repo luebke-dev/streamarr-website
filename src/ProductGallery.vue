@@ -7,17 +7,19 @@
       v-touch-swipe.horizontal="swipe"
     >
       <img
-        :src="'assets/screenshots/previews/' + shot[0] + '-800.webp'"
-        :srcset="
-          shot[0] === 'rdr-android-pip'
-            ? 'assets/screenshots/previews/rdr-android-pip-1600.webp 1600w, assets/screenshots/previews/rdr-android-pip-800.webp 800w'
-            : undefined
-        "
+        :src="preview + '-800.webp'"
+        :srcset="large ? preview + '-800.webp 800w, ' + preview + '-1600.webp 1600w' : undefined"
+        :sizes="large ? '(max-width: 1050px) 90vw, min(62vw, 895px)' : undefined"
         loading="lazy"
         :alt="shot[3]"
       />
     </a>
-    <div class="gallery-options" role="group" :aria-label="name + ' screenshots'">
+    <div
+      class="gallery-options"
+      :style="{ '--gallery-count': shots.length }"
+      role="group"
+      :aria-label="name + ' screenshots'"
+    >
       <a
         v-for="([file, title, caption], i) in shots"
         :key="file"
@@ -35,10 +37,26 @@
   </div>
   <div class="gallery-info">
     <small aria-live="polite">{{ shot[2] }}</small>
-    <span>{{
-      shot[0].startsWith('rdr-') ? 'Google Pixel · Experimental Android client' : 'Linux desktop app'
+    <span v-if="player">
+      Web player · <a class="link" href="assets/screenshots/credits/#web-player">Sintel credits</a>
+    </span>
+    <span v-else-if="books">
+      Web app ·
+      <a class="link" href="assets/screenshots/credits/#books-and-epub-reader">Book credits</a>
+    </span>
+    <span v-else>{{
+      shot[0].startsWith('rdr-')
+        ? 'Google Pixel · Experimental Android client'
+        : 'Linux desktop app'
     }}</span>
-    <a class="link" :href="guide">{{ label }} →</a>
+    <a
+      v-if="books"
+      class="link"
+      :href="shot[0] === 'epub' ? 'user-guide/books/#the-epub-reader' : 'user-guide/books/'"
+    >
+      Read the books guide →
+    </a>
+    <a v-else class="link" :href="guide">{{ label }} →</a>
   </div>
   <Viewer ref="viewer" :shot="shot" :index="index" :count="shots.length" @advance="advance" />
 </template>
@@ -54,6 +72,10 @@ const props = defineProps({
 const viewer = ref(null)
 const index = ref(0)
 const shot = computed(() => props.shots[index.value])
+const preview = computed(() => 'assets/screenshots/previews/' + shot.value[0])
+const player = computed(() => shot.value[0].startsWith('player'))
+const books = computed(() => ['books', 'epub'].includes(shot.value[0]))
+const large = computed(() => player.value || books.value || shot.value[0] === 'rdr-android-pip')
 function advance(delta) {
   index.value = (index.value + delta + props.shots.length) % props.shots.length
 }
