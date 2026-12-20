@@ -80,10 +80,10 @@
     <section id="pricing">
       <div>
         <span class="tag">Pilot &amp; pricing</span>
-        <h2>Free for the first <em>100 households</em> during the pilot.</h2>
+        <h2>Free for <em>everyone</em> during the pilot.</h2>
         <p>
-          Registration hasn’t opened yet. The pilot won’t require a payment method. We’ll announce
-          its end in advance. You’ll only pay if you choose a subscription then.
+          Registration hasn’t opened yet. You won’t need a payment method to join. We’ll announce
+          the end of the pilot in advance. After that, you’ll only pay if you choose a subscription.
         </p>
       </div>
       <div class="rates">
