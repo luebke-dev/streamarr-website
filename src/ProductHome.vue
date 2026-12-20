@@ -3,7 +3,7 @@
     <section class="intro">
       <div>
         <span class="tag">Open source · Always free to self-host</span>
-        <h1>One server.<br /><em>Endless entertainment.</em></h1>
+        <h1>{{ lead }} <em>{{ emphasis }}</em></h1>
         <p>
           Stream movies, series, music, books and audiobooks. Play different games at the same time
           on one GPU.
@@ -237,7 +237,9 @@ import { QIcon, copyToClipboard } from 'quasar'
 import DeviceScene from './DeviceScene.vue'
 import Gallery from './ProductGallery.vue'
 import Viewer from './ProductViewer.vue'
+import { headline } from './brand.js'
 
+const [lead, emphasis] = headline
 const commands = __STREAMARR_INSTALL__
 const copyLabel = ref('Copy')
 const library = ref(null)

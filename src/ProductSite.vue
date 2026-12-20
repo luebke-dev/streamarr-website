@@ -87,9 +87,12 @@
   <Apps v-else-if="page === 'apps'" />
   <Home v-else />
   <footer>
-    <a class="brand" :href="root"
-      ><img :src="root + 'assets/logo.png'" width="30" height="30" alt="" />Streamarr</a
-    >
+    <div class="signature">
+      <a class="brand" :href="root"
+        ><img :src="root + 'assets/logo.png'" width="30" height="30" alt="" />Streamarr</a
+      >
+      <p v-if="page !== 'home'">{{ slogan }}</p>
+    </div>
     <div v-for="group in footer" :key="group.title">
       <strong>{{ group.title }}</strong>
       <a v-for="[title, url] in group.links" :key="url" :href="url">{{ title }}</a>
@@ -120,6 +123,7 @@ import {
 import Home from './ProductHome.vue'
 import Link from './ProductLink.vue'
 import Apps from './ProductApps.vue'
+import { slogan } from './brand.js'
 const props = defineProps({ page: String })
 const root = inject('siteRoot')
 const { url: repo, stars } = __STREAMARR_GITHUB__
@@ -141,7 +145,7 @@ const sections = [
 ]
 const footer = [
   {
-    title: 'Streamarr',
+    title: 'Product',
     links: [
       ['Features', root + '#library'],
       ['Apps', root + 'apps/'],
@@ -392,7 +396,13 @@ footer strong {
   color: white;
   margin-bottom: 0.6rem;
 }
-footer div a {
+.signature p {
+  margin: 0.6rem 0 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+footer div a:not(.brand) {
   display: block;
   padding: 0.38rem 0;
   font-weight: 480;
@@ -455,7 +465,7 @@ footer div a {
     grid-template-columns: repeat(3, 1fr);
     gap: 1rem;
   }
-  footer .brand {
+  .signature {
     grid-column: 1/-1;
   }
 }
@@ -473,7 +483,7 @@ footer div a {
   footer {
     grid-template-columns: 1fr 1fr;
   }
-  footer .brand {
+  .signature {
     grid-column: auto;
   }
   .bar {

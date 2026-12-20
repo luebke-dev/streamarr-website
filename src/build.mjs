@@ -7,6 +7,7 @@ import { gzipSync } from 'node:zlib'
 import { copyFile, mkdir, writeFile, readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { resolve } from 'node:path'
+import { slogan } from './brand.js'
 
 const root = fileURLToPath(new URL('.', import.meta.url))
 const out = resolve(root, '../site')
@@ -125,8 +126,9 @@ try {
         },
       ],
     }
+    const sharingTitle = page === 'home' ? `Streamarr · ${slogan}` : title
     const tags = {
-      'og:title': title,
+      'og:title': sharingTitle,
       'og:description': description,
       'og:url': url,
       'og:type': 'website',
@@ -137,7 +139,7 @@ try {
       'og:image:height': '640',
       'og:image:type': 'image/png',
       'og:image:alt': imageAlt,
-      'twitter:title': title,
+      'twitter:title': sharingTitle,
       'twitter:description': description,
       'twitter:image': image,
       'twitter:card': 'summary_large_image',
