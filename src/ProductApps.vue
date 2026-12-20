@@ -63,7 +63,7 @@ const clients = [
     guide: '../#install',
     label: 'Install server',
     shot: 'movie',
-    alt: 'Interstellar with playback controls and a synopsis in Streamarr',
+    alt: 'Interstellar with the Watch button, movie actions and cast beside the synopsis',
   },
   {
     id: 'android',

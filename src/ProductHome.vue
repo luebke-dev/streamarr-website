@@ -68,7 +68,9 @@
         <img
           :src="'assets/screenshots/charge-detail.jpg'"
           loading="lazy"
-          alt="The Wild Robot with its Watch button and similar films in the compact layout"
+          alt="The Wild Robot with compact playback controls and the voice cast below the synopsis"
+          width="932"
+          height="1441"
         />
       </a>
       <div>
@@ -292,19 +294,19 @@ const libraryShots = [
     'movie',
     'Movies',
     'Choose audio and subtitles, then resume on another screen.',
-    'Interstellar with its poster, synopsis and playback controls',
+    'Interstellar with a single row of movie actions and the cast beside the synopsis',
   ],
   [
     'series',
     'TV series',
     'Browse seasons, resume episodes and skip marked intros.',
-    'The Last of Us with season tabs, episode stills, play buttons and cast',
+    'The Last of Us with the next episode, show controls, season tabs and cast',
   ],
   [
     'audio',
     'Music',
     'Queue albums, shuffle tracks and follow the lyrics while you browse.',
-    'Daft Punk’s Random Access Memories with numbered tracks and durations',
+    'Daft Punk’s Random Access Memories with album controls, numbered tracks and durations',
   ],
   [
     'books',
