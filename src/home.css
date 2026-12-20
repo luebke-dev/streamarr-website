@@ -43,7 +43,9 @@ main img { display: block; height: auto; width: 100%; border: 1px solid #b5caff3
 #install { text-align: center }
 #install p { max-width: 60ch; margin-inline: auto }
 #install .actions { justify-content: center }
-.shell { padding: 1.2rem; background: #101927; border: 1px solid #263449; border-radius: 1rem; text-align: left; width: min(100%, 710px); margin: 2rem auto; justify-content: space-between }
+.shell { padding: 1.2rem; background: #101927; border: 1px solid #263449; border-radius: 1rem; text-align: left; width: min(100%, 1184px); margin: 1.5rem auto; justify-content: space-between; align-items: flex-start }
+.shell .q-btn { min-width: 5.5rem; flex-shrink: 0 }
+.shell pre { font-size: .875rem; line-height: 1.75 }
 pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; min-width: 0 }
 @media (max-width: 850px) {
   .intro, .automation { grid-template-columns: 100%; gap: 2.5rem }
@@ -53,7 +55,7 @@ pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; min-width: 0 }
   .intro h1 {font-size:clamp(2.5rem,11.8vw,4.2rem)}
   .intro .actions{margin-top:1.35rem}
   p { max-width: 54ch }
-  .shell { align-items: start; flex-direction: column }
+  .shell { flex-direction: column }
 }
 @media (max-width: 520px) {
   .actions { font-size: .9rem }

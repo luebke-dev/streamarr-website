@@ -11,6 +11,11 @@ import { resolve } from 'node:path'
 const root = fileURLToPath(new URL('.', import.meta.url))
 const out = resolve(root, '../site')
 const base = 'https://streamarr.luebke.dev/'
+const core = process.env.STREAMARR_ROOT || resolve(root, '../../streamarr')
+const readme = (await readFile(resolve(core, 'README.md'), 'utf8')).replaceAll('\r\n', '\n')
+const getStarted = readme.split(/^## Get started$/m)[1]?.split(/^##+ /m)[0]
+const installCommands = getStarted?.match(/^```bash\n([\s\S]+?)\n```$/m)?.[1]
+if (!installCommands) throw new Error('Missing bash commands in Streamarr README under Get started')
 const image = base + 'assets/social-preview.png'
 const imageAlt = 'Streamarr home screen with Family Guy and a row of games and episodes to resume'
 const routes = [
@@ -37,6 +42,7 @@ const config = () => ({
   root,
   configFile: false,
   publicDir: false,
+  define: { __STREAMARR_INSTALL__: JSON.stringify(installCommands) },
   plugins: [vue({ template: { transformAssetUrls: false } })],
 })
 const bundle = await build({

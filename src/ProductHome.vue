@@ -202,15 +202,17 @@
       <span class="tag">Docker Compose · Preview</span>
       <h2>Start with a Linux server.</h2>
       <p>
-        Run these commands with Docker Compose 2.24 or newer. The preview tracks the main channel.
+        Install the latest preview with Docker Engine and Docker Compose 2.24 or newer. Streamarr
+        listens on localhost by default.
       </p>
       <div class="shell">
-        <pre><code ref="commands">mkdir streamarr &amp;&amp; cd streamarr
-curl -fsSLo compose.yaml https://streamarr.luebke.dev/compose.yaml
-echo IMAGE_TAG=main &gt; .env
-docker compose up -d --wait --wait-timeout 300</code></pre>
+        <pre><code>{{ commands }}</code></pre>
         <q-btn flat no-caps class="outline" aria-live="polite" :label="copyLabel" @click="copy" />
       </div>
+      <p>
+        The last command prints a private setup key. Paste it into the wizard within 30 minutes to
+        create your first admin account. If it expires, run just the last command again.
+      </p>
       <div class="actions">
         <a class="primary" href="http://localhost:3000/install">Open setup on this computer</a>
         <a class="outline" href="getting-started/installation/">Remote server guide →</a>
@@ -231,7 +233,7 @@ import DeviceScene from './DeviceScene.vue'
 import Gallery from './ProductGallery.vue'
 import Viewer from './ProductViewer.vue'
 
-const commands = ref(null)
+const commands = __STREAMARR_INSTALL__
 const copyLabel = ref('Copy')
 const library = ref(null)
 const gaming = ref(null)
@@ -256,7 +258,7 @@ onMounted(() => {
 onUnmounted(() => window.removeEventListener('hashchange', syncCategory))
 async function copy() {
   try {
-    await copyToClipboard(commands.value.textContent)
+    await copyToClipboard(commands)
     copyLabel.value = 'Copied'
   } catch {
     copyLabel.value = 'Select text manually'

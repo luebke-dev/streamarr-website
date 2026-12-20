@@ -12,4 +12,6 @@ yarn install --frozen-lockfile
 python3 -m http.server 8080 --bind 127.0.0.1 --directory site
 ```
 
+The build takes the Linux commands from the first Bash block under **Get started** in the Streamarr README. Edit that block to change the commands shown and copied on the homepage.
+
 The build combines the guides and installation files with the product pages, checks sharing metadata and writes the result to site/. Pull requests build without deploying. Push to main or run the Website workflow on main to publish the current site and refresh its Streamarr content.
