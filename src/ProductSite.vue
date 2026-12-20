@@ -62,6 +62,14 @@
       </div>
     </div>
   </header>
+  <aside class="content-notice" aria-label="Content and services">
+    <div>
+      <QIcon :name="mdiInformationOutline" aria-hidden="true" />
+      <span>
+        <strong>Bring your own content.</strong> No media, games, indexers or subscriptions are included.
+      </span>
+    </div>
+  </aside>
   <div class="waves" aria-hidden="true">
     <svg viewBox="0 0 1600 700" preserveAspectRatio="none">
       <defs>
@@ -109,6 +117,7 @@ import { ref, inject, onMounted, onUnmounted } from 'vue'
 import { QIcon } from 'quasar'
 import {
   mdiGithub,
+  mdiInformationOutline,
   mdiStar,
   mdiMenu,
   mdiClose,
@@ -243,6 +252,31 @@ header {
   background: #070a13ed;
   backdrop-filter: blur(20px);
   border-bottom: 1px solid #ffffff12;
+}
+.content-notice {
+  color: #b9c9e2;
+  background: #0e192b;
+  border-bottom: 1px solid #79baff24;
+}
+.content-notice > div {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.55rem;
+  width: var(--width);
+  margin: auto;
+  padding: 0.55rem 0;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.content-notice .q-icon {
+  color: #87caff;
+  font-size: 1.1rem;
+  margin-top: 0.08em;
+}
+.content-notice strong {
+  color: #eef6ff;
 }
 .bar,
 .brand,
