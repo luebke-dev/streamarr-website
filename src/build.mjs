@@ -11,6 +11,26 @@ import { resolve } from 'node:path'
 const root = fileURLToPath(new URL('.', import.meta.url))
 const out = resolve(root, '../site')
 const base = 'https://streamarr.luebke.dev/'
+const repository = 'luebke-dev/streamarr'
+const github = `https://github.com/${repository}`
+// One snapshot for both the static pages and their hydrated navigation.
+async function getStars() {
+  try {
+    const response = await fetch(`https://api.github.com/repos/${repository}`, {
+      headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'streamarr-website' },
+      signal: AbortSignal.timeout(4000),
+    })
+    if (response.ok) {
+      const { stargazers_count: count } = await response.json()
+      if (Number.isSafeInteger(count) && count >= 0) return count
+    }
+  } catch {
+    // The site and its GitHub link also work when building offline.
+  }
+  console.warn('GitHub star count unavailable, building with a plain repository link')
+  return null
+}
+const stars = await getStars()
 const core = process.env.STREAMARR_ROOT || resolve(root, '../../streamarr')
 const readme = (await readFile(resolve(core, 'README.md'), 'utf8')).replaceAll('\r\n', '\n')
 const getStarted = readme.split(/^## Get started$/m)[1]?.split(/^##+ /m)[0]
@@ -42,7 +62,10 @@ const config = () => ({
   root,
   configFile: false,
   publicDir: false,
-  define: { __STREAMARR_INSTALL__: JSON.stringify(installCommands) },
+  define: {
+    __STREAMARR_INSTALL__: JSON.stringify(installCommands),
+    __STREAMARR_GITHUB__: JSON.stringify({ url: github, stars }),
+  },
   plugins: [vue({ template: { transformAssetUrls: false } })],
 })
 const bundle = await build({
@@ -87,7 +110,7 @@ try {
           screenshot: ['home', 'player', 'books', 'epub'].map(
             (file) => base + 'assets/screenshots/' + file + '.jpg',
           ),
-          sameAs: 'https://github.com/luebke-dev/streamarr',
+          sameAs: github,
           featureList: [
             'Media streaming',
             'Chapter markers, scene previews and intro skipping',

@@ -36,7 +36,6 @@
               <a :href="root + 'docs/'">Documentation</a>
               <a :href="root + 'link/#pricing'">Link pricing</a>
               <a :href="discord">Discord ↗</a>
-              <a :href="repo">GitHub ↗</a>
             </div>
           </div>
         </details>
@@ -50,8 +49,16 @@
       </nav>
       <div class="tools">
         <a class="wide" :href="discord">Discord ↗</a>
-        <a class="wide" :href="repo">GitHub ↗</a>
-        <a class="install" :href="root + '#install'">Install server</a>
+        <a class="repository" :href="repo" :aria-label="repoLabel" :title="repoLabel">
+          <QIcon class="github-icon" :name="mdiGithub" />
+          <span class="github-name">GitHub</span>
+          <span v-if="stars !== null" class="stars">
+            <QIcon :name="mdiStar" />{{ starCount }}
+          </span>
+        </a>
+        <a class="install" :href="root + '#install'"
+          ><span>Install<span class="server-label"> server</span></span></a
+        >
       </div>
     </div>
   </header>
@@ -98,6 +105,8 @@
 import { ref, inject, onMounted, onUnmounted } from 'vue'
 import { QIcon } from 'quasar'
 import {
+  mdiGithub,
+  mdiStar,
   mdiMenu,
   mdiClose,
   mdiChevronDown,
@@ -113,7 +122,14 @@ import Link from './ProductLink.vue'
 import Apps from './ProductApps.vue'
 const props = defineProps({ page: String })
 const root = inject('siteRoot')
-const repo = 'https://github.com/luebke-dev/streamarr'
+const { url: repo, stars } = __STREAMARR_GITHUB__
+const starCount = new Intl.NumberFormat('en-US', {
+  notation: stars >= 10000 ? 'compact' : 'standard',
+}).format(stars)
+const repoLabel =
+  stars === null
+    ? 'Streamarr on GitHub'
+    : `Streamarr on GitHub, ${stars.toLocaleString('en-US')} ${stars === 1 ? 'star' : 'stars'}`
 const discord = 'https://discord.gg/q2fNSBRNFC'
 const sections = [
   ['gaming', 'Game streaming', mdiGamepadVariantOutline],
@@ -239,7 +255,7 @@ summary,
   margin: auto;
   width: var(--width);
   min-height: 76px;
-  gap: clamp(2rem, 6vw, 6rem);
+  gap: clamp(1.25rem, 4vw, 5rem);
 }
 .brand {
   gap: 0.63rem;
@@ -256,6 +272,31 @@ nav,
 }
 .tools {
   margin-left: auto;
+}
+.repository,
+.stars {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+.repository {
+  gap: 0.4rem;
+  min-height: 44px;
+  min-width: 40px;
+  justify-content: center;
+  font-weight: 560;
+}
+.repository .github-icon {
+  display: none;
+}
+.stars {
+  gap: 0.2rem;
+  color: #f0f6ff;
+  font-variant-numeric: tabular-nums;
+}
+.stars .q-icon {
+  font-size: 1.05em;
+  color: #ffcd63;
 }
 .wide,
 .install,
@@ -356,7 +397,7 @@ footer div a {
   padding: 0.38rem 0;
   font-weight: 480;
 }
-@media (max-width: 990px) {
+@media (max-width: 1050px) {
   .wide {
     display: none;
   }
@@ -419,6 +460,16 @@ footer div a {
   }
 }
 @media (max-width: 520px) {
+  .github-name {
+    display: none;
+  }
+  .repository .github-icon {
+    display: inline-flex;
+    font-size: 1.35rem;
+  }
+  .tools {
+    gap: 0.65rem;
+  }
   footer {
     grid-template-columns: 1fr 1fr;
   }
@@ -429,13 +480,38 @@ footer div a {
     gap: 0.3rem;
   }
 }
-@media (max-width: 360px) {
+@media (max-width: 429px) {
+  .server-label {
+    display: none;
+  }
+}
+@media (max-width: 390px) {
+  .tools,
+  .repository {
+    gap: 0.3rem;
+  }
+  .brand {
+    font-size: 1.07rem;
+    gap: 0.25rem;
+  }
+  .brand img {
+    width: 26px;
+    height: 26px;
+  }
+  .stars {
+    font-size: 0.85rem;
+  }
   .install {
     font-size: 0.82rem;
     padding: 0 0.6rem;
   }
   .extra a {
     padding: 0.5rem;
+  }
+}
+@media (max-width: 340px) {
+  .repository:has(.stars) .github-icon {
+    display: none;
   }
 }
 </style>
