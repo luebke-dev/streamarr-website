@@ -12,6 +12,7 @@ const root = fileURLToPath(new URL('.', import.meta.url))
 const out = resolve(root, '../site')
 const base = 'https://streamarr.luebke.dev/'
 const image = base + 'assets/social-preview.png'
+const imageAlt = 'Streamarr home screen with Family Guy and a row of games and episodes to resume'
 const routes = [
   {
     path: '',
@@ -100,12 +101,12 @@ try {
       'og:image:width': '1280',
       'og:image:height': '640',
       'og:image:type': 'image/png',
-      'og:image:alt': 'Streamarr home screen and mobile game library',
+      'og:image:alt': imageAlt,
       'twitter:title': title,
       'twitter:description': description,
       'twitter:image': image,
       'twitter:card': 'summary_large_image',
-      'twitter:image:alt': 'Streamarr home screen and mobile game library',
+      'twitter:image:alt': imageAlt,
       description,
       robots: 'max-image-preview:large',
     }

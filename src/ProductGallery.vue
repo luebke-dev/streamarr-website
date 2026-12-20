@@ -36,11 +36,7 @@
   <div class="gallery-info">
     <small aria-live="polite">{{ shot[2] }}</small>
     <span>{{
-      shot[0].startsWith('rdr-')
-        ? 'Google Pixel · Experimental Android client'
-        : name === 'Gaming'
-          ? 'Browser game library'
-          : 'Streamarr web client · Sample library'
+      shot[0].startsWith('rdr-') ? 'Google Pixel · Experimental Android client' : 'Linux desktop app'
     }}</span>
     <a class="link" :href="guide">{{ label }} →</a>
   </div>

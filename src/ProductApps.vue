@@ -63,7 +63,7 @@ const clients = [
     guide: '../#install',
     label: 'Install server',
     shot: 'movie',
-    alt: 'Movie details in the Streamarr web app',
+    alt: 'Interstellar with playback controls and a synopsis in Streamarr',
   },
   {
     id: 'android',
@@ -89,7 +89,7 @@ const clients = [
     guide: '../user-guide/desktop/#installation',
     label: 'Setup guide',
     shot: 'games',
-    alt: 'The shared game library interface with games ready to play',
+    alt: 'The desktop games library with Red Dead Redemption 2 and recent games',
   },
 ]
 </script>

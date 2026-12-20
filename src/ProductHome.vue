@@ -68,7 +68,7 @@
         <img
           :src="'assets/screenshots/charge-detail.jpg'"
           loading="lazy"
-          alt="Charge in the Streamarr movie library"
+          alt="The Wild Robot with its Watch button and similar films in the compact layout"
         />
       </a>
       <div>
@@ -276,25 +276,25 @@ const libraryShots = [
     'movie',
     'Movies',
     'Choose audio and subtitles, then resume on another screen.',
-    'Movie details with synopsis, playback controls and recommendations',
+    'Interstellar with its poster, synopsis and playback controls',
   ],
   [
     'series',
     'TV series',
     'Browse seasons, resume episodes and skip marked intros.',
-    'Season details with numbered episodes, stills and runtimes',
+    'The Last of Us with season tabs, episode stills, play buttons and cast',
   ],
   [
     'audio',
     'Music',
     'Queue albums, shuffle tracks and follow the lyrics while you browse.',
-    'Album page with cover art, artist and numbered tracks',
+    'Daft Punk’s Random Access Memories with numbered tracks and durations',
   ],
   [
     'reader',
     'Books & audiobooks',
     'Read EPUBs in the browser. Organize audiobooks by title in Books.',
-    'The two-page EPUB reader displaying The Lantern Keeper',
+    'Search results for Stephen King filtered to Books, with covers for It and The Shining',
   ],
 ]
 const gamingShots = [
@@ -302,7 +302,7 @@ const gamingShots = [
     'games',
     'Game library',
     'Launch Steam, Wine and RetroArch titles directly.',
-    'Browser game library with posters in the Ready to play row',
+    'Red Dead Redemption 2 above the Continue Playing row in the games library',
   ],
   [
     'rdr-android-touch',
