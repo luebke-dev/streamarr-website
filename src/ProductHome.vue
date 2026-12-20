@@ -47,8 +47,8 @@
           stream a film to the TV and music to a tablet.
         </p>
         <small
-          >Each player gets separate controls. Set session limits to suit your GPU, RAM and
-          resolution.</small
+          >Each player gets separate controls. Stream at up to 120 FPS on supported hardware.
+          Set session limits to suit your GPU, RAM and resolution.</small
         >
         <a class="link" href="apps/">Choose a gaming device →</a>
       </div>
@@ -89,7 +89,7 @@
     </section>
     <section id="library">
       <span
-        v-for="name in ['movie', 'series', 'audio', 'books', 'reader', 'epub', 'audiobooks']"
+        v-for="name in ['movie', 'series', 'audio', 'books', 'audiobooks']"
         :id="name"
         :key="name"
         class="anchor"
@@ -110,14 +110,17 @@
       />
     </section>
     <section id="player" aria-labelledby="player-title">
-      <span class="tag">Video player</span>
-      <h2 id="player-title">Jump to <em>the right scene.</em></h2>
+      <span id="reader" class="anchor" aria-hidden="true"></span>
+      <span id="epub" class="anchor" aria-hidden="true"></span>
+      <span class="tag">Video player &amp; EPUB reader</span>
+      <h2 id="player-title">Find your <em>place.</em></h2>
       <p>
-        Preview a scene on the timeline while the film keeps playing. Skip intros and credits
-        automatically or wait for the button and decide each time.
+        Preview a scene while the film keeps playing, skip an intro or jump to the next chapter.
+        Open an EPUB on another screen and continue from the page you last read.
       </p>
       <Gallery
-        name="Video player"
+        ref="playback"
+        name="Playback and reading"
         :shots="playerShots"
         guide="user-guide/streaming/#player-controls"
         label="Explore the player controls"
@@ -239,6 +242,7 @@ const commands = __STREAMARR_INSTALL__
 const copyLabel = ref('Copy')
 const library = ref(null)
 const gaming = ref(null)
+const playback = ref(null)
 const viewer = ref(null)
 const single = ref([])
 function show(file, title) {
@@ -247,7 +251,9 @@ function show(file, title) {
 }
 function select(href) {
   if (href === '#gaming') gaming.value.select('games')
-  else if (href === '#audiobooks' || href === '#reader') library.value.select('books')
+  else if (href === '#reader' || href === '#epub') playback.value.select('epub')
+  else if (href === '#player') playback.value.select('player')
+  else if (href === '#audiobooks') library.value.select('books')
   else if (libraryShots.some(([key]) => '#' + key === href)) library.value.select(href.slice(1))
 }
 function syncCategory() {
@@ -314,12 +320,6 @@ const libraryShots = [
     'Browse ebooks and audiobooks together. Group your favorites into reading lists.',
     'Books library with two rows of covers for adventures, mysteries and classic novels',
   ],
-  [
-    'epub',
-    'Reader',
-    'Read EPUBs in the app. Adjust the type size and pick up on another device.',
-    'Alice’s Adventures in Wonderland in the EPUB reader with an illustration of the White Rabbit',
-  ],
 ]
 const playerShots = [
   [
@@ -340,6 +340,12 @@ const playerShots = [
     'Skip the closing credits or stay for the last scene.',
     'The Skip Credits button during the marked outro of Sintel',
   ],
+  [
+    'epub',
+    'Reader',
+    'Set your preferred text size and continue reading on another device.',
+    'Alice’s Adventures in Wonderland in the EPUB reader with an illustration of the White Rabbit',
+  ],
 ]
 const gamingShots = [
   [
@@ -352,13 +358,19 @@ const gamingShots = [
     'rdr-android-touch',
     'Touch controls',
     'Move and resize the controls or connect a gamepad.',
-    'Android game stream with virtual sticks, a directional pad and action buttons',
+    'An Android game stream with a virtual stick, directional pad and a 120 FPS readout',
   ],
   [
     'rdr-android-pip',
     'Picture-in-picture',
     'Watch a show or play music alongside your game. Adjust both volumes separately.',
-    'Android gameplay with a video in the corner and playback controls above the game',
+    'An episode playing over an Android game stream with media controls docked below the toolbar',
+  ],
+  [
+    'paired-session',
+    'Linked streams',
+    'See which episode belongs to your game and rejoin from another device.',
+    'A colored frame joins a game and an episode in Continue Watching on the Linux desktop',
   ],
 ]
 </script>

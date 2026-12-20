@@ -75,7 +75,7 @@ const shot = computed(() => props.shots[index.value])
 const preview = computed(() => 'assets/screenshots/previews/' + shot.value[0])
 const player = computed(() => shot.value[0].startsWith('player'))
 const books = computed(() => ['books', 'epub'].includes(shot.value[0]))
-const large = computed(() => player.value || books.value || shot.value[0] === 'rdr-android-pip')
+const large = computed(() => player.value || books.value || shot.value[0].startsWith('rdr-'))
 function advance(delta) {
   index.value = (index.value + delta + props.shots.length) % props.shots.length
 }

@@ -3,7 +3,7 @@
 body { color:inherit; font:inherit; margin: 0; background: transparent }
 main,footer {width:var(--width);margin:auto}
 .actions,.shell{display:flex;align-items:center;gap:.9rem}
-#library{position:relative}
+#library,#player{position:relative}
 .anchor{position:absolute;top:0}
 
 .intro .tag{display:inline-flex;align-items:center;gap:.65rem;letter-spacing:.13em;color:#9aceff;font-size:.73rem}
