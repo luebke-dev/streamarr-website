@@ -52,7 +52,7 @@ const routes = [
     path: 'apps/',
     title: 'Streamarr Apps · Browser, Android and desktop',
     description:
-      'Connect to your server in a browser, build the experimental Android app or download Streamarr Desktop for Linux and Windows.',
+      'Use Streamarr in your browser or download a signed Android APK or a desktop installer for Linux or Windows. Choose your app and connect to your own server.',
   },
   {
     path: 'link/',
