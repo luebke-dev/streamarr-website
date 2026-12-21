@@ -110,12 +110,13 @@ try {
           operatingSystem: 'Linux',
           installUrl: base + 'getting-started/installation/',
           image,
-          screenshot: ['home', 'player', 'books', 'epub'].map(
+          screenshot: ['home', 'player', 'music', 'music-player', 'books', 'epub'].map(
             (file) => base + 'assets/screenshots/' + file + '.jpg',
           ),
           sameAs: github,
           featureList: [
             'Media streaming',
+            'Music library, playback queue and synchronized lyrics',
             'Chapter markers, scene previews and intro skipping',
             'EPUB reader with synced reading progress',
             'Simultaneous game streams',

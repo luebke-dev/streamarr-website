@@ -89,7 +89,7 @@
     </section>
     <section id="library">
       <span
-        v-for="name in ['movie', 'series', 'audio', 'books', 'audiobooks']"
+        v-for="name in ['movie', 'series', 'audio', 'music', 'books', 'audiobooks']"
         :id="name"
         :key="name"
         class="anchor"
@@ -105,23 +105,27 @@
         ref="library"
         name="Library"
         :shots="libraryShots"
+        @preview="show"
         guide="user-guide/dashboard/"
         label="Explore the home screen"
       />
     </section>
     <section id="player" aria-labelledby="player-title">
+      <span id="music-player" class="anchor" aria-hidden="true"></span>
       <span id="reader" class="anchor" aria-hidden="true"></span>
       <span id="epub" class="anchor" aria-hidden="true"></span>
-      <span class="tag">Video player &amp; EPUB reader</span>
+      <span class="tag">Video, music &amp; EPUB reader</span>
       <h2 id="player-title">Find your <em>place.</em></h2>
       <p>
         Preview a scene while the film keeps playing, skip an intro or jump to the next chapter.
-        Open an EPUB on another screen and continue from the page you last read.
+        Queue an album and follow synchronized lyrics, or pick up a book on another screen
+        at the page you last read.
       </p>
       <Gallery
         ref="playback"
         name="Playback and reading"
         :shots="playerShots"
+        @preview="show"
         guide="user-guide/streaming/#player-controls"
         label="Explore the player controls"
       />
@@ -148,7 +152,7 @@
         <li>
           <a href="administration/downloaders/#the-built-in-downloader-services"
             >Three built-in downloaders →</a
-          >Manage <b>Usenet</b>, <b>BitTorrent</b> and <b>Spotify</b> in one queue. Enable just the
+          >Manage <b>Usenet</b> and <b>BitTorrent</b> in one queue. Enable just the
           services you need.
         </li>
         <li>
@@ -254,7 +258,8 @@ function show(file, title) {
 function select(href) {
   if (href === '#gaming') gaming.value.select('games')
   else if (href === '#reader' || href === '#epub') playback.value.select('epub')
-  else if (href === '#player') playback.value.select('player')
+  else if (href === '#player' || href === '#music-player') playback.value.select(href.slice(1))
+  else if (href === '#audio') library.value.select('music')
   else if (href === '#audiobooks') library.value.select('books')
   else if (libraryShots.some(([key]) => '#' + key === href)) library.value.select(href.slice(1))
 }
@@ -282,7 +287,7 @@ const categories = [
   ['TV series', '#series', 'M2 5h20v13H2z M8 21h8 M10 9l5 2.5-5 2.5z'],
   [
     'Music',
-    '#audio',
+    '#music',
     'M9 17V6l12-3v11 M9 10l12-3 M9 17a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0 M21 14a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0',
   ],
   [
@@ -311,10 +316,11 @@ const libraryShots = [
     'The Last of Us with the next episode, show controls, season tabs and cast',
   ],
   [
-    'audio',
+    'music',
     'Music',
-    'Queue albums, shuffle tracks and follow the lyrics while you browse.',
-    'Daft Punk’s Random Access Memories with album controls, numbered tracks and durations',
+    'Browse artists and albums. Save a single song or a whole record.',
+    'Music library with eight album shortcuts, a featured recording and a row of favorites',
+    ['audio', 'Album view'],
   ],
   [
     'books',
@@ -326,7 +332,7 @@ const libraryShots = [
 const playerShots = [
   [
     'player',
-    'Chapters',
+    'Video',
     'White ticks mark chapter breaks. Gold marks the intro and purple marks the outro.',
     'Sintel playing with chapter ticks, a gold intro and a purple outro on the timeline',
   ],
@@ -341,6 +347,13 @@ const playerShots = [
     'Skip credits',
     'Skip the closing credits or stay for the last scene.',
     'The Skip Credits button during the marked outro of Sintel',
+  ],
+  [
+    'music-player',
+    'Music',
+    'Jump to a lyric, queue the next track or switch playback to another device.',
+    'Hydrogen playing in the expanded web player with album artwork and transport controls',
+    ['music-player-mobile', 'Phone layout'],
   ],
   [
     'epub',

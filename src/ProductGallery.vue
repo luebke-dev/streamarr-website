@@ -40,6 +40,9 @@
     <span v-if="player">
       Web player · <a class="link" href="assets/screenshots/credits/#web-player">Sintel credits</a>
     </span>
+    <span v-else-if="music">
+      Web app · <a class="link" href="assets/screenshots/credits/#music">Music credits</a>
+    </span>
     <span v-else-if="books">
       Web app ·
       <a class="link" href="assets/screenshots/credits/#books-and-epub-reader">Book credits</a>
@@ -50,7 +53,14 @@
         : 'Linux desktop app'
     }}</span>
     <a
-      v-if="books"
+      v-if="shot[4]"
+      class="link"
+      :href="'assets/screenshots/' + shot[4][0] + '.jpg'"
+      @click.exact.prevent="emit('preview', ...shot[4])"
+    >{{ shot[4][1] }} ↗</a>
+    <a v-if="music" class="link" href="user-guide/music/">Read the music guide →</a>
+    <a
+      v-else-if="books"
       class="link"
       :href="shot[0] === 'epub' ? 'user-guide/books/#the-epub-reader' : 'user-guide/books/'"
     >
@@ -63,6 +73,7 @@
 <script setup>
 import { computed, ref } from 'vue'
 import Viewer from './ProductViewer.vue'
+const emit = defineEmits(['preview'])
 const props = defineProps({
   shots: Array,
   name: String,
@@ -74,8 +85,9 @@ const index = ref(0)
 const shot = computed(() => props.shots[index.value])
 const preview = computed(() => 'assets/screenshots/previews/' + shot.value[0])
 const player = computed(() => shot.value[0].startsWith('player'))
+const music = computed(() => ['music', 'music-player'].includes(shot.value[0]))
 const books = computed(() => ['books', 'epub'].includes(shot.value[0]))
-const large = computed(() => player.value || books.value || shot.value[0].startsWith('rdr-'))
+const large = computed(() => player.value || music.value || books.value || shot.value[0].startsWith('rdr-'))
 function advance(delta) {
   index.value = (index.value + delta + props.shots.length) % props.shots.length
 }
