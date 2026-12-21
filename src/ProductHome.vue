@@ -151,9 +151,9 @@
         </li>
         <li>
           <a href="administration/downloaders/#the-built-in-downloader-services"
-            >Three built-in downloaders →</a
-          >Manage <b>Usenet</b> and <b>BitTorrent</b> in one queue. Enable just the
-          services you need.
+            >Use built-in downloaders →</a
+          >Manage <b>Usenet</b> and <b>BitTorrent</b> in one queue. Choose your
+          services in the admin panel.
         </li>
         <li>
           <a href="administration/smart-collections/">Organize your library →</a>Import files with
@@ -212,7 +212,10 @@
       <h2>Start with a Linux server.</h2>
       <p>
         Install the latest preview with Docker Engine and Docker Compose 2.24 or newer. Streamarr
-        listens on localhost by default.
+        listens on localhost by default. Compose starts one Lightrays host, the Link gateway and
+        both downloaders. Play media on the CPU or
+        <a href="administration/lightrays/">give Lightrays access to your GPUs</a>. Grant host
+        access before launching game containers.
       </p>
       <div class="shell">
         <pre><code>{{ commands }}</code></pre>
