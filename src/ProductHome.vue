@@ -251,8 +251,8 @@ const gaming = ref(null)
 const playback = ref(null)
 const viewer = ref(null)
 const single = ref([])
-function show(file, title) {
-  single.value = [file, title]
+function show(file, title, alt) {
+  single.value = [file, title, null, alt]
   viewer.value.show()
 }
 function select(href) {
@@ -318,9 +318,10 @@ const libraryShots = [
   [
     'music',
     'Music',
-    'Browse artists and albums. Save a single song or a whole record.',
-    'Music library with eight album shortcuts, a featured recording and a row of favorites',
-    ['audio', 'Album view'],
+    'Browse albums and singles while the mini player keeps your track in reach.',
+    'Wu-Tang Clan albums and singles with C.R.E.A.M. playing in the mini player',
+    ['audio', 'Album view', 'Enter the Wu-Tang (36 Chambers) with the current song highlighted'],
+    ['music-mobile', 'Phone library', 'Album shortcuts and a mini player above the navigation bar'],
   ],
   [
     'books',
@@ -352,8 +353,9 @@ const playerShots = [
     'music-player',
     'Music',
     'Jump to a lyric, queue the next track or switch playback to another device.',
-    'Hydrogen playing in the expanded web player with album artwork and transport controls',
-    ['music-player-mobile', 'Phone layout'],
+    'C.R.E.A.M. by Wu-Tang Clan in the expanded web player with artwork and playback controls',
+    ['music-player-mobile', 'Phone player', 'Album artwork and playback controls for C.R.E.A.M.'],
+    ['music-queue-mobile', 'Play queue', 'Wu-Tang Clan album queue with C.R.E.A.M. highlighted'],
   ],
   [
     'epub',

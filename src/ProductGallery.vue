@@ -53,11 +53,12 @@
         : 'Linux desktop app'
     }}</span>
     <a
-      v-if="shot[4]"
+      v-for="[file, title, alt] in shot.slice(4)"
+      :key="file"
       class="link"
-      :href="'assets/screenshots/' + shot[4][0] + '.jpg'"
-      @click.exact.prevent="emit('preview', ...shot[4])"
-    >{{ shot[4][1] }} ↗</a>
+      :href="'assets/screenshots/' + file + '.jpg'"
+      @click.exact.prevent="emit('preview', file, title, alt)"
+      >{{ title }} ↗</a>
     <a v-if="music" class="link" href="user-guide/music/">Read the music guide →</a>
     <a
       v-else-if="books"
