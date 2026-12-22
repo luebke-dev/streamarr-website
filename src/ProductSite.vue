@@ -30,11 +30,12 @@
                 >Apps</a
               >
               <a :href="root + 'link/'" :aria-current="page === 'link' ? 'page' : undefined"
-                >Streamarr Link</a
+                >Link</a
               >
-
+              <a class="link-login" :href="linkAccount">
+                <QIcon :name="mdiLogin" aria-hidden="true" />Link login
+              </a>
               <a :href="root + 'docs/'">Documentation</a>
-              <a :href="root + 'link/#pricing'">Link pricing</a>
               <a :href="discord">Discord ↗</a>
             </div>
           </div>
@@ -42,10 +43,13 @@
         <a class="wide" :href="root + 'apps/'" :aria-current="page === 'apps' ? 'page' : undefined"
           >Apps</a
         >
-        <a class="wide" :href="root + 'link/'" :aria-current="page === 'link' ? 'page' : undefined"
-          >Streamarr Link</a
-        >
         <a class="wide" :href="root + 'docs/'">Docs</a>
+        <a class="wide" :href="root + 'link/'" :aria-current="page === 'link' ? 'page' : undefined"
+          >Link</a
+        >
+        <a class="wide link-login" :href="linkAccount">
+          <QIcon :name="mdiLogin" aria-hidden="true" />Link login
+        </a>
       </nav>
       <div class="tools">
         <a class="wide" :href="discord">Discord ↗</a>
@@ -118,6 +122,7 @@ import { QIcon } from 'quasar'
 import {
   mdiGithub,
   mdiInformationOutline,
+  mdiLogin,
   mdiStar,
   mdiMenu,
   mdiClose,
@@ -144,6 +149,7 @@ const repoLabel =
     ? 'Streamarr on GitHub'
     : `Streamarr on GitHub, ${stars.toLocaleString('en-US')} ${stars === 1 ? 'star' : 'stars'}`
 const discord = 'https://discord.gg/q2fNSBRNFC'
+const linkAccount = 'https://account.streamarr.luebke.dev/'
 const sections = [
   ['gaming', 'Game streaming', mdiGamepadVariantOutline],
   ['smart-play', 'On-demand downloads', mdiCloudDownloadOutline],
@@ -165,7 +171,7 @@ const footer = [
     title: 'Streamarr Link',
     links: [
       ['Overview', root + 'link/'],
-      ['Pilot & pricing', root + 'link/#pricing'],
+      ['Link login', linkAccount],
       ['Self-hosting', root + 'link/#install'],
     ],
   },
@@ -294,7 +300,7 @@ summary,
   margin: auto;
   width: var(--width);
   min-height: 76px;
-  gap: clamp(1.25rem, 4vw, 5rem);
+  gap: clamp(1.25rem, 10vw - 5.25rem, 5rem);
 }
 .brand {
   gap: 0.63rem;
@@ -305,7 +311,8 @@ summary,
 }
 nav,
 .tools {
-  gap: clamp(1.25rem, 2.4vw, 2.5rem);
+  gap: clamp(1rem, 5vw - 2.25rem, 2.5rem);
+  white-space: nowrap;
   color: #c3cade;
   font-size: 0.94rem;
 }
@@ -355,6 +362,20 @@ summary {
 .install:hover {
   background: #a7d5ff;
   color: #080e1f;
+}
+nav .link-login {
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0 0.8rem;
+  color: #cde7ff;
+  border: 1px solid #87caff61;
+  border-radius: 0.72rem;
+}
+.link-login:hover,
+.link-login:focus-visible {
+  color: white;
+  border-color: #87caff;
+  background: #82c3ff15;
 }
 .q-icon {
   font-size: 1.3em;
