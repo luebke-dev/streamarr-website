@@ -11,22 +11,33 @@ figure { margin: 0; min-width: 0 }
 figcaption { text-align: center; color: #a7b6cc; margin-top: .9rem; font-size: .85rem }
 .automation { grid-template-columns: 41% 52%; gap: 7% }
 .automation p, .roadmap p { margin-bottom: 0 }
-.roadmap, #pricing { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 6rem); border-top: 1px solid #ffffff16 }
+.roadmap { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 6rem); border-top: 1px solid #ffffff16 }
 .roadmap h3 { margin-top: .8rem; font-size: clamp(1.7rem, 2.45vw, 2.3rem) }
-.roadmap p, .rates p { font-size: 1.08rem; max-width: 54ch }
-#pricing { align-items: center }
-.rates { border: 1px solid #416488; padding: clamp(1.25rem, 3.2vw, 3rem); background: linear-gradient(140deg, #132943, #0b1321); border-radius: 1.5rem }
-.rates h3 { font-size: 1.65rem }
-.rates p { margin-top: .55rem }
-.rate { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid #ffffff24; padding: .8rem 0 }
-.rate strong { color: #88d4ff; font-size: 1.8rem; letter-spacing: -.03em }
-.rate small { display: inline; font-size: .95rem; font-weight: 500; letter-spacing: normal }
+.roadmap p { font-size: 1.08rem; max-width: 54ch }
+#pricing { border-top: 1px solid #ffffff16 }
+#pricing p { max-width: 74ch }
+.rates { border: 1px solid #385478; border-radius: 1.2rem; background: linear-gradient(130deg, #11233d, #0b1321); overflow: hidden }
+.rates table { width: 100%; border-collapse: collapse; table-layout: fixed; line-height: 1.4 }
+.rates caption { text-align: left; font-weight: 650; color: #c4deff; background: #699adb12 }
+.rates th, .rates td, .rates caption { padding: clamp(.85rem, 1.7vw, 1.4rem) clamp(.6rem, 2.4vw, 2rem) }
+.rates th, .rates td { border-top: 1px solid #ffffff1c; text-align: center }
+.rates th { font-weight: 650 }
+.rates thead { font-size: clamp(1rem, 1.65vw, 1.35rem) }
+.rates th:first-child { width: 37%; text-align: left }
+.rates td { color: #d7e5fa }
+.rates th span { display: block; color: #a7b6cc; font-size: .88em; font-weight: 450; margin-top: .15rem }
+.rates strong { color: #88d4ff; font-size: 1.3em; white-space: nowrap }
+#pricing .terms { color: #adbed4; font-size: .96rem; margin-bottom: 0; max-width: 100ch }
 @media (max-width: 850px) {
-  .automation, .roadmap, #pricing { grid-template-columns: 100%; gap: 2.5rem }
+  .automation, .roadmap { grid-template-columns: 100%; gap: 2.5rem }
   .intro h1 { font-size: clamp(2.4rem, 10.8vw, 5rem) }
 }
 @media (max-width: 520px) {
   .route { font-size: .78rem; gap: .35rem; margin-top: 1.3rem }
   .route strong { padding: .25rem .55rem }
-  .rate strong { font-size: 1.5rem }
+  .rates { font-size: clamp(.81rem, 3.5vw, .96rem) }
+  .rates thead { font-size: 1em }
+  .rates th, .rates td { padding: .85rem .29rem }
+  .rates th:first-child { width: 34%; padding-left: .55rem }
+  .rates td:nth-child(2), .rates th:nth-child(2) { width: 27% }
 }

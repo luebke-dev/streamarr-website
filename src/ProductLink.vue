@@ -108,28 +108,50 @@
         <span class="tag">Pilot &amp; pricing</span>
         <h2>Free for <em>everyone</em> during the pilot.</h2>
         <p>
-          Registration hasn’t opened yet. You won’t need a payment method to join. We’ll announce
-          the end of the pilot in advance. After that, you’ll only pay if you choose a subscription.
+          Public registration is still closed. We’ll announce the end of the pilot in advance.
+          You’ll keep Link Base for free unless you choose a subscription to support Streamarr.
         </p>
       </div>
       <div class="rates">
-        <h3>Planned after the pilot</h3>
-        <p>One household, one server, all your profiles.</p>
-        <div class="rate">
-          <span>Monthly</span><strong>€7.50 <small>/ month</small></strong>
-        </div>
-        <div class="rate">
-          <span>Yearly</span><strong>€75 <small>/ year</small></strong>
-        </div>
-        <small
-          >Prices include VAT. The yearly plan saves €15 compared with twelve monthly
-          payments.</small
-        >
-        <small
-          >We’ll use pilot data to set the included relay traffic before paid plans open. There will
-          be no automatic overage charges.</small
-        >
+        <table aria-describedby="allowance">
+          <caption>Planned after the pilot · One server, all your profiles</caption>
+          <thead>
+            <tr>
+              <th scope="col">Feature</th>
+              <th scope="col">Link Base</th>
+              <th scope="col">Streamarr Link</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Price</th>
+              <td><strong>Free</strong></td>
+              <td><strong>€7.50</strong> / month<br />or €75 / year</td>
+            </tr>
+            <tr>
+              <th scope="row">Easy Login <span>QR sign-in for apps</span></th>
+              <td>Included</td><td>Included</td>
+            </tr>
+            <tr>
+              <th scope="row">Android push <span>Firebase bridge</span></th>
+              <td>Included</td><td>Included</td>
+            </tr>
+            <tr>
+              <th scope="row">Monthly relay <span>Media and games</span></th>
+              <td><strong>50 GB</strong></td><td>To be set after the pilot</td>
+            </tr>
+            <tr>
+              <th scope="row">Encrypted backups</th>
+              <td>Not included</td><td>Last 3 backups</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
+      <p class="terms" id="allowance">
+        Link Base shares 50 GB across HTTPS and game relay traffic per server each UTC month.
+        At 50 GB, relaying pauses until the next month. Easy Login and push notifications stay
+        free. Direct connections don’t count. Prices include VAT. No automatic overage charges.
+      </p>
     </section>
     <section id="install">
       <span class="tag">Open source · Always free to self-host</span>
