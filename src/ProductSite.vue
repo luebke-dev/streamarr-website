@@ -173,6 +173,7 @@ const footer = [
     title: 'Resources',
     links: [
       ['Documentation', root + 'docs/'],
+      ['Acknowledgements', root + 'acknowledgements/'],
       ['Media credits', root + 'assets/screenshots/credits/'],
       ['Discord ↗', discord],
       ['GitHub ↗', repo],
