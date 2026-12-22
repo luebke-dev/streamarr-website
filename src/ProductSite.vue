@@ -60,9 +60,6 @@
             <QIcon :name="mdiStar" />{{ starCount }}
           </span>
         </a>
-        <a class="install" :href="root + '#install'"
-          ><span>Install<span class="server-label"> server</span></span></a
-        >
       </div>
     </div>
   </header>
@@ -290,7 +287,6 @@ header {
 nav,
 .tools,
 .wide,
-.install,
 summary,
 .destinations a {
   display: flex;
@@ -345,23 +341,10 @@ nav,
   color: #ffcd63;
 }
 .wide,
-.install,
 summary {
   gap: 0.45rem;
   min-height: 44px;
   font-weight: 560;
-}
-.install {
-  background: #f0f6ff;
-  color: #08101f;
-  border-radius: 0.72rem;
-  padding: 0 1.15rem;
-  gap: 0.7rem;
-  font-weight: 660;
-}
-.install:hover {
-  background: #a7d5ff;
-  color: #080e1f;
 }
 nav .link-login {
   justify-content: center;
@@ -505,10 +488,6 @@ footer div a:not(.brand) {
     width: 50%;
     font-size: 0.87rem;
   }
-  .install {
-    min-height: 40px;
-    padding: 0 0.9rem;
-  }
   .brand {
     font-size: 1.22rem;
     gap: 0.4rem;
@@ -546,11 +525,6 @@ footer div a:not(.brand) {
     gap: 0.3rem;
   }
 }
-@media (max-width: 429px) {
-  .server-label {
-    display: none;
-  }
-}
 @media (max-width: 390px) {
   .tools,
   .repository {
@@ -567,17 +541,8 @@ footer div a:not(.brand) {
   .stars {
     font-size: 0.85rem;
   }
-  .install {
-    font-size: 0.82rem;
-    padding: 0 0.6rem;
-  }
   .extra a {
     padding: 0.5rem;
-  }
-}
-@media (max-width: 340px) {
-  .repository:has(.stars) .github-icon {
-    display: none;
   }
 }
 </style>
