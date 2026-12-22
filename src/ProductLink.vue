@@ -108,13 +108,14 @@
         <span class="tag">Pilot &amp; pricing</span>
         <h2>Free for <em>everyone</em> during the pilot.</h2>
         <p>
-          Public registration is still closed. We’ll announce the end of the pilot in advance.
-          You’ll keep Link Base for free unless you choose a subscription to support Streamarr.
+          Every account gets the full Streamarr Link plan automatically until we end the pilot.
+          We’ll let you know in advance. You’ll then switch to free Link Base unless you choose
+          a paid plan. Public registration is still closed.
         </p>
       </div>
       <div class="rates">
         <table aria-describedby="allowance">
-          <caption>Planned after the pilot · One server, all your profiles</caption>
+          <caption>Plans and prices after the pilot · One server, all your profiles</caption>
           <thead>
             <tr>
               <th scope="col">Feature</th>
