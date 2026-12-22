@@ -5,8 +5,8 @@
         <span class="tag">Optional service · In development</span>
         <h1>Streamarr <em>Link</em></h1>
         <p>
-          Sign in to Streamarr apps with your phone, stream your library away from home and
-          protect your settings with encrypted backups.
+          Stream movies, shows, music, audiobooks and games from home. Link relays your streams,
+          lets you sign in to Streamarr apps by QR code and backs up your settings.
         </p>
         <p class="promise">All Streamarr features will always be free to self-host.</p>
         <div class="actions">
@@ -17,24 +17,26 @@
       <figure>
         <div class="phone-screen">
           <img
-            :src="'../assets/screenshots/previews/rdr-android-touch-800.webp'"
-            alt="A game streaming from a home server to the Streamarr Android app with touch controls"
+            :src="preview + '-800.webp'"
+            :srcset="preview + '-800.webp 800w, ' + preview + '-1600.webp 1600w'"
+            sizes="(max-width: 850px) 90vw, 48vw"
+            alt="A game and a TV episode playing together in the Streamarr Android app"
             fetchpriority="high"
           />
         </div>
         <div class="route" aria-hidden="true">
           <span>Home server</span><i></i><strong>Link relay</strong><i></i><span>Your phone</span>
         </div>
-        <figcaption>One possible route when a direct game connection fails.</figcaption>
+        <figcaption>A game and a show, streaming from the same server.</figcaption>
       </figure>
     </section>
     <section id="features" class="automation">
       <div>
-        <span class="tag">Gaming relay</span>
-        <h2>Play <em>away from home.</em></h2>
+        <span class="tag">Media &amp; game relay</span>
+        <h2>Stream <em>away from home.</em></h2>
         <p>
-          Your server still runs the game. If your phone can reach Streamarr but the network blocks
-          a direct game stream, Link can relay the traffic between them.
+          Link carries media over an encrypted HTTPS connection. For games, it can also relay
+          video, sound and controller input when a direct connection fails.
         </p>
       </div>
       <ol class="workflow">
@@ -44,8 +46,8 @@
           and permissions.
         </li>
         <li>
-          <b>Choose your relay.</b> Enable the managed TURN relay separately. Direct connections are
-          still available, and your own TURN server takes priority if you’ve configured one.
+          <b>Choose what to enable.</b> Switch on remote access for your library and the TURN
+          relay for games independently. Your own TURN server takes priority if configured.
         </li>
         <li>
           <b>See what you use.</b> Check the connection status and six months of estimated outgoing
@@ -146,4 +148,7 @@
     </section>
   </main>
 </template>
+<script setup>
+const preview = '../assets/screenshots/previews/rdr-android-pip'
+</script>
 <style scoped src="./link.css"></style>

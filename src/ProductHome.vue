@@ -201,11 +201,11 @@
         <span class="tag">Streamarr Link · Optional</span>
         <h2>Take your server <em>with you.</em></h2>
         <p>
-          Support Streamarr with managed remote access, game relays and database backups. Your media
-          stays on your server. Self-hosting remains free.
+          Link relays media and games, lets you sign in to Streamarr apps by QR code and backs up
+          your settings. Your files stay on your server. Self-hosting remains free.
         </p>
       </div>
-      <a class="outline" href="link/">Explore Link and pricing →</a>
+      <a class="outline" href="link/">Explore Streamarr Link →</a>
     </section>
     <section id="install">
       <span class="tag">Docker Compose · Preview</span>
