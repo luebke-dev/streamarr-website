@@ -58,7 +58,7 @@ const routes = [
     path: 'link/',
     title: 'Streamarr Link',
     description:
-      'Streamarr Link is free for everyone during the pilot. Reach your library over HTTPS, relay games and back up your settings without uploading media.',
+      'Sign in to Streamarr apps by QR code with Easy Login, stream media and games away from home and back up your settings. Link is free throughout the pilot.',
   },
 ]
 const config = () => ({

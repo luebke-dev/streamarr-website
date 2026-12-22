@@ -5,8 +5,8 @@
         <span class="tag">Optional service · In development</span>
         <h1>Streamarr <em>Link</em></h1>
         <p>
-          Access your server from anywhere, relay game streams and protect your settings with
-          encrypted backups. Your subscription supports Streamarr development.
+          Sign in to Streamarr apps with your phone, stream your library away from home and
+          protect your settings with encrypted backups.
         </p>
         <p class="promise">All Streamarr features will always be free to self-host.</p>
         <div class="actions">
@@ -55,12 +55,12 @@
     </section>
     <section class="roadmap" id="services">
       <div>
-        <span class="tag">Preview · Remote access</span>
+        <span class="tag">Media relay · Remote access</span>
         <h3>Your library away from home</h3>
         <p>
-          Connect to your library over HTTPS without opening a port at home. An outbound tunnel
-          carries the encrypted connection to your server, where your existing sign-in and access
-          rules apply.
+          Watch movies and shows, play music or pick up an audiobook through your server’s Link
+          address. Link relays the encrypted HTTPS connection without opening a port at home.
+          Your server still checks who can watch or listen.
         </p>
       </div>
       <div>
@@ -76,6 +76,30 @@
           and games stay on your server, including copyrighted titles.
         </p>
       </div>
+    </section>
+    <section id="easy-login" class="automation">
+      <div>
+        <span class="tag">Easy Login · Streamarr apps</span>
+        <h2>Scan to sign in to <em>your server.</em></h2>
+        <p>
+          Once your admin registers the server with Link, sign in to a Streamarr app with a QR
+          code. It works with your existing local or OpenID Connect account. Only the server
+          owner needs a Link account.
+        </p>
+      </div>
+      <ol class="workflow">
+        <li>
+          <b>Open Streamarr on the new device.</b> Choose <strong>Sign in with QR code</strong>.
+        </li>
+        <li>
+          <b>Scan it in Streamarr.</b> On your signed-in phone, open
+          <strong>Settings → My Devices</strong> and select <strong>Sign in a device with QR</strong>.
+        </li>
+        <li>
+          <b>Check all six digits.</b> Approve only if both screens match. Your server signs you
+          in without asking for your password on the new device.
+        </li>
+      </ol>
     </section>
     <section id="pricing">
       <div>
