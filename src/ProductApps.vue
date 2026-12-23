@@ -4,8 +4,8 @@
       <span class="tag">Streamarr apps</span>
       <h1>Choose your <em>screen.</em></h1>
       <p>
-        Sign in with your server address on any device. Your library and playback progress follow
-        you.
+        Your library and playback progress follow you. Use your server’s HTTPS address to sign in
+        on Android, Linux and Windows.
       </p>
       <div class="actions">
         <a v-for="client in clients" :key="client.id" class="outline" :href="'#' + client.id"
@@ -83,7 +83,7 @@ const clients = [
     icon: mdiMonitor,
     title: 'Desktop',
     status: 'Linux & Windows · Beta',
-    copy: 'Use a controller in couch mode or play high-bitrate video with mpv. On Windows, install GStreamer and mpv before opening the app.',
+    copy: 'Play with a controller or watch with mpv. The app checks for signed updates compatible with your server and asks before installing. On Windows, set up GStreamer and mpv first.',
     href: releases,
     action: 'Get desktop installers',
     guide: '../user-guide/desktop/#installation',

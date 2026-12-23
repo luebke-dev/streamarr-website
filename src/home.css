@@ -144,13 +144,19 @@ h3 { font-weight:700; margin: 0; font-size: clamp(1.9rem, 3vw, 2.85rem); line-he
 .workflow a { display: block; color: #88d4ff; font-size: 1.15rem; margin-bottom: .35rem }
 .workflow a:hover { text-decoration: underline }
 .workflow b { color: white }
-.integrations { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem }
+.integrations { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem }
 #sharing .integrations { margin-top: 3rem }
 .integrations a { border-top: 1px solid #ffffff26; padding-top: 1rem; color: #b2bfd2; font-weight: 400 }
 .integrations strong { display: block; color: #88d4ff; margin-bottom: .4rem }
 .integrations a:hover strong { text-decoration: underline }
+@media (max-width: 1100px) {
+  .integrations { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem }
+}
+@media (max-width: 560px) {
+  .integrations { grid-template-columns: 100% }
+}
 @media (max-width: 850px) {
-  .together, .integrations { grid-template-columns: 100%; gap: 1.5rem }
+  .together { grid-template-columns: 100%; gap: 1.5rem }
   .together div { grid-row: 1 }
   .gallery-screen { min-width: 0 }
 }

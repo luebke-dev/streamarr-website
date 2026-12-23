@@ -194,6 +194,10 @@
           ><strong>Run your server →</strong>Invite people, set parental controls and manage group
           permissions. Use local accounts or OIDC sign-in.</a
         >
+        <a href="administration/mcp/"
+          ><strong>Connect an assistant →</strong>Ask an MCP client to resume a show or launch a
+          game on your PC. Choose exactly what each key can do.</a
+        >
       </div>
     </section>
     <section class="link-invite">
@@ -222,6 +226,7 @@
       <div class="actions">
         <a class="primary" href="getting-started/installation/">Installation guide</a>
         <a class="outline" href="getting-started/quick-start/">First library →</a>
+        <a class="link" href="administration/updates/#upgrading-from-beta-2">Upgrading from Beta 2?</a>
       </div>
     </section>
   </main>
