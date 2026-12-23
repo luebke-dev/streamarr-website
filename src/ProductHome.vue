@@ -46,12 +46,20 @@
           Play on your PC while a friend plays a different game on Android. The same server can
           stream a film to the TV and music to a tablet.
         </p>
-        <small
-          >Each player gets separate controls. Stream at up to 120 FPS on supported hardware.
-          Set session limits to suit your GPU, RAM and resolution.</small
-        >
-        <a class="link" href="apps/">Choose a gaming device →</a>
+        <p>
+          The current beta supports Steam, Windows games through Wine and retro games through
+          RetroArch.
+        </p>
+        <small>
+          Each player gets separate controls. Stream at up to 120 FPS on supported hardware.
+          Set session limits to suit your GPU, RAM and resolution.
+        </small>
+        <div class="actions">
+          <a class="link" href="apps/">Choose a gaming device →</a>
+          <a class="link" href="#launchers">See launchers ↓</a>
+        </div>
       </div>
+      <GameLaunchers />
       <Gallery
         ref="gaming"
         name="Gaming"
@@ -237,6 +245,7 @@ import { ref, onMounted, onUnmounted } from 'vue'
 import { mdiDocker } from '@quasar/extras/mdi-v7'
 import { QIcon, copyToClipboard } from 'quasar'
 import DeviceScene from './DeviceScene.vue'
+import GameLaunchers from './GameLaunchers.vue'
 import Gallery from './ProductGallery.vue'
 import Viewer from './ProductViewer.vue'
 import { headline } from './brand.js'
@@ -366,7 +375,7 @@ const gamingShots = [
   [
     'games',
     'Game library',
-    'Launch Steam, Wine and RetroArch titles directly.',
+    'Start a game from its poster or jump back into a running session.',
     'Red Dead Redemption 2 above the Continue Playing row in the games library',
   ],
   [

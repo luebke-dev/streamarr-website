@@ -66,8 +66,19 @@ pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; min-width: 0 }
 
 #install .download { margin: 2rem auto .5rem }
 
+#gaming { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; column-gap: 5% }
 #gaming h2 { text-wrap: balance }
-#gaming p { max-width: 62ch }
+#gaming .gallery, #gaming .gallery-info { grid-column: 1 / -1 }
+#gaming .gallery { margin-top: 2rem }
+.gaming-setup p { max-width: 52ch; margin-block: 1.15rem }
+.gaming-setup small { margin: 0 0 .6rem }
+.gaming-setup a[href="#launchers"] { display: none }
+@media (max-width: 1050px) {
+  #gaming { grid-template-columns: minmax(0, 1fr) }
+  #gaming .launchers { order: 1; margin-top: 2rem }
+  .gaming-setup p { max-width: 62ch }
+  .gaming-setup a[href="#launchers"] { display: inline }
+}
 .gallery { display: grid; grid-template-columns: minmax(0, 2.35fr) minmax(305px, 1fr); align-items: center; gap: 2.5% }
 .gallery-screen { display: grid; position: relative; aspect-ratio: 1360 / 840; background: #030609; border-radius: 1.2rem; cursor: zoom-in }
 #player .gallery-screen { aspect-ratio: 16 / 9 }
@@ -122,8 +133,6 @@ pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; min-width: 0 }
 #library p, #player p, #sharing p { max-width: 64ch }
 h3 { font-weight:700; margin: 0; font-size: clamp(1.9rem, 3vw, 2.85rem); line-height: 1.1; letter-spacing: -.045em; text-wrap: balance }
 .together { display: grid; grid-template-columns: 1fr 1fr; gap: 7%; align-items: center; margin-top: clamp(3rem, 6vw, 6rem) }
-.gaming-setup { margin-bottom: 2rem }
-.gaming-setup small {margin: 0 0 .6rem}
 #smart-play, #library, #player, .link-invite {border-top:1px solid #ffffff16}
 .link-invite {display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap;background:radial-gradient(ellipse at 75% 55%, #344bce29, transparent 65%)}
 .link-invite p {margin-bottom:0;max-width:60ch}
