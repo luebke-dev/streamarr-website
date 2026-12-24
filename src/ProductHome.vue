@@ -40,7 +40,7 @@
 
     <section id="gaming" aria-labelledby="gaming-title">
       <div class="gaming-setup">
-        <span class="tag">Game streaming · Lightrays</span>
+        <span class="tag">Game Streaming</span>
         <h2 id="gaming-title">One GPU. <em>Multiple players.</em></h2>
         <p>
           Play on your PC while a friend plays a different game on Android. The same server can
