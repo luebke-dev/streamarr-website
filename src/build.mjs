@@ -14,6 +14,8 @@ const out = resolve(root, '../site')
 const base = 'https://streamarr.luebke.dev/'
 const repository = 'luebke-dev/streamarr'
 const github = `https://github.com/${repository}`
+const version = (await readFile(resolve(out, 'streamarr.version'), 'utf8')).trim()
+const release = `${github}/releases/tag/v${version}`
 // One snapshot for both the static pages and their hydrated navigation.
 async function getStars() {
   const supplied = process.env.STREAMARR_GITHUB_STARS
@@ -67,7 +69,7 @@ const config = () => ({
   publicDir: false,
   define: {
     __STREAMARR_INSTALL__: JSON.stringify(installCommands),
-    __STREAMARR_GITHUB__: JSON.stringify({ url: github, stars }),
+    __STREAMARR_GITHUB__: JSON.stringify({ url: github, stars, version, release }),
   },
   plugins: [vue({ template: { transformAssetUrls: false } })],
 })

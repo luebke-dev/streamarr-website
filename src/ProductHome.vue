@@ -222,7 +222,10 @@
     <section id="install">
       <span class="tag">Guided setup · Docker Compose</span>
       <h2>Start with a Linux server.</h2>
-      <p>Run this in a fresh directory on x86-64 Linux. Choose storage, GPUs and HTTPS, then confirm the plan.</p>
+      <p>
+        Install <a class="link" :href="release">Streamarr {{ version }}</a> on x86-64 Linux.
+        Run this in a fresh directory, then choose storage, GPUs and HTTPS settings.
+      </p>
       <div class="shell">
         <pre><code>{{ commands }}</code></pre>
         <q-btn flat no-caps class="outline" aria-live="polite" :label="copyLabel" @click="copy" />
@@ -252,6 +255,7 @@ import { headline } from './brand.js'
 
 const [lead, emphasis] = headline
 const commands = __STREAMARR_INSTALL__
+const { version, release } = __STREAMARR_GITHUB__
 const copyLabel = ref('Copy')
 const library = ref(null)
 const gaming = ref(null)

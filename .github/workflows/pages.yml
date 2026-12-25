@@ -24,7 +24,10 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             docs
-            deployment
+            tools/release
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+        with:
+          cosign-release: 'v3.1.7'
       - uses: astral-sh/setup-uv@v5
       - uses: actions/setup-node@v4
         with:
@@ -44,6 +47,7 @@ jobs:
       - run: ./build.sh
         env:
           STREAMARR_ROOT: streamarr
+          GH_TOKEN: ${{ github.token }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

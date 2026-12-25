@@ -50,7 +50,7 @@ function preview(client) {
   shot.value = [client.shot, client.title, null, client.alt]
   viewer.value.show()
 }
-const releases = 'https://github.com/luebke-dev/streamarr/releases'
+const { version, release } = __STREAMARR_GITHUB__
 const clients = [
   {
     id: 'browser',
@@ -69,9 +69,9 @@ const clients = [
     id: 'android',
     icon: mdiAndroid,
     title: 'Android',
-    status: 'Beta · Direct or Firebase',
+    status: `${version} · Direct or Firebase`,
     copy: 'Play with touch controls or a gamepad while a show runs in the corner. Save movies and episodes offline if your account allows downloads.',
-    href: releases,
+    href: release,
     action: 'Get the signed APK',
     guide: '../user-guide/android/',
     label: 'Android guide',
@@ -82,9 +82,9 @@ const clients = [
     id: 'desktop',
     icon: mdiMonitor,
     title: 'Desktop',
-    status: 'Linux & Windows · Beta',
+    status: `Linux & Windows · ${version}`,
     copy: 'Play with a controller or watch with mpv. The app checks for signed updates compatible with your server and asks before installing. On Windows, set up GStreamer and mpv first.',
-    href: releases,
+    href: release,
     action: 'Get desktop installers',
     guide: '../user-guide/desktop/#installation',
     label: 'Setup guide',
