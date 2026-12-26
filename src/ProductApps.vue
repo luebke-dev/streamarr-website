@@ -4,20 +4,30 @@
       <span class="tag">Streamarr apps</span>
       <h1>Choose your <em>screen.</em></h1>
       <p>
-        Your library and playback progress follow you. Use your server’s HTTPS address to sign in
-        on Android, Linux and Windows.
+        Your library and playback progress follow you. Use your server’s HTTPS address to sign in on
+        Android, Linux and Windows.
       </p>
       <div class="actions">
         <a v-for="client in clients" :key="client.id" class="outline" :href="'#' + client.id"
           ><QIcon :name="client.icon" />{{ client.title }}</a
         >
       </div>
+      <p>
+        Joining Couch Play? Scan the host’s QR code and open the link in your browser or the Android
+        app to
+        <a class="link" href="../user-guide/watch-parties/#use-a-phone-as-a-controller"
+          >use your phone as a controller</a
+        >. No account needed. Video and sound stay on the main screen.
+      </p>
     </section>
     <section v-for="client in clients" :key="client.id" :id="client.id" class="client">
       <div>
         <span class="tag">{{ client.status }}</span>
         <h2>{{ client.title }}</h2>
         <p>{{ client.copy }}</p>
+        <small v-if="client.id === 'desktop'">
+          The app checks for signed updates compatible with your server and asks before installing.
+        </small>
         <div class="actions">
           <a class="primary" :href="client.href"
             >{{ client.action }} {{ client.href.startsWith('https://') ? '↗' : '→' }}</a
@@ -70,7 +80,7 @@ const clients = [
     icon: mdiAndroid,
     title: 'Android',
     status: `${version} · Direct or Firebase`,
-    copy: 'Play with touch controls or a gamepad while a show runs in the corner. Save movies and episodes offline if your account allows downloads.',
+    copy: 'Play with touch controls or a gamepad while a show runs in the corner. With download permission, save movies, episodes, music and supported books offline. You can also download upcoming episodes automatically on unmetered Wi-Fi.',
     href: release,
     action: 'Get the signed APK',
     guide: '../user-guide/android/',
@@ -83,7 +93,7 @@ const clients = [
     icon: mdiMonitor,
     title: 'Desktop',
     status: `Linux & Windows · ${version}`,
-    copy: 'Play with a controller or watch with mpv. The app checks for signed updates compatible with your server and asks before installing. On Windows, set up GStreamer and mpv first.',
+    copy: 'Play with a controller, mouse or keyboard. With download permission, take movies, episodes, music and supported books offline. On Linux with Wayland, spread Couch Play across monitors. On Windows, set up GStreamer and mpv first.',
     href: release,
     action: 'Get desktop installers',
     guide: '../user-guide/desktop/#installation',

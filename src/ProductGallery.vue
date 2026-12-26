@@ -49,7 +49,7 @@
     </span>
     <span v-else>{{
       shot[0].startsWith('rdr-')
-        ? 'Google Pixel · Android beta'
+        ? 'Google Pixel · Android app'
         : 'Linux desktop app'
     }}</span>
     <a

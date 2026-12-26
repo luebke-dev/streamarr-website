@@ -13,7 +13,7 @@ yarn install --frozen-lockfile
 python3 -m http.server 8080 --bind 127.0.0.1 --directory site
 ```
 
-The build takes the Linux commands from the first Bash block under **Get started** in the Streamarr README. Edit that block to change the commands shown and copied on the homepage.
+The homepage displays and copies the first Bash block under **Guided setup** in the [server installation guide](https://github.com/luebke-dev/streamarr/blob/main/docs/docs/getting-started/installation.md). Edit the guide to change those commands.
 
 ## Installer and client downloads
 

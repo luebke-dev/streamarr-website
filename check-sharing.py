@@ -70,6 +70,10 @@ for loc in ET.parse(site / "sitemap.xml").iterfind(".//{*}loc"):
     assert image.startswith(base) and image == tags["twitter:image"], url
     assert (site / urlsplit(image).path.lstrip("/")).is_file(), image
     if url == base:
-        assert {obj["@type"] for obj in head.schema[0]["@graph"]} == {"WebSite", "SoftwareApplication"}
+        graph = {obj["@type"]: obj for obj in head.schema[0]["@graph"]}
+        assert set(graph) == {"WebSite", "SoftwareApplication"}
+        for screenshot in graph["SoftwareApplication"]["screenshot"]:
+            assert screenshot.startswith(base + "assets/screenshots/"), screenshot
+            assert (site / screenshot.removeprefix(base)).is_file(), screenshot
 assert descriptions
 print(f"Verified sharing metadata on {len(descriptions)} pages")

@@ -130,10 +130,28 @@ pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; min-width: 0 }
   .intro small { margin-top: .65rem }
 }
 #sharing { border-top: 1px solid #ffffff16 }
+#sharing .together > a { width: min(100%, 440px); margin-inline: auto }
 #library p, #player p, #sharing p { max-width: 64ch }
 h3 { font-weight:700; margin: 0; font-size: clamp(1.9rem, 3vw, 2.85rem); line-height: 1.1; letter-spacing: -.045em; text-wrap: balance }
 .together { display: grid; grid-template-columns: 1fr 1fr; gap: 7%; align-items: center; margin-top: clamp(3rem, 6vw, 6rem) }
-#smart-play, #library, #player, .link-invite {border-top:1px solid #ffffff16}
+#smart-play, #library, #player, #couch-play, .link-invite {border-top:1px solid #ffffff16}
+#couch-play { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 5%; align-items: center }
+#couch-play h2, #sharing h2 { text-wrap: balance }
+#couch-play h2 em { display: block }
+#couch-play p { margin: 1.2rem 0; max-width: 56ch }
+#couch-play strong, #couch-play dt { color: #f5f8ff; font-weight: 650 }
+#couch-play dt { margin-top: 1rem; font-size: 1.1rem }
+#couch-play dd { margin: .25rem 0 0; color: #b2bfd2; max-width: 56ch }
+#couch-play .phone-tip { font-size: 1rem; border-top: 1px solid #ffffff20; padding-top: 1.2rem }
+.couch-shots { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: center; gap: clamp(.65rem, 1.5vw, 1.3rem); background: radial-gradient(ellipse at center, #18357a70, transparent 70%) }
+.couch-shots a { cursor: zoom-in; min-width: 0 }
+.couch-shots .couch-split { grid-column: 2; grid-row: 1 / 3 }
+.couch-shots img { border-radius: clamp(.55rem, 1.25vw, 1.05rem) }
+.couch-shots a:is(:hover, :focus-visible) img { border-color: #83ceff }
+@media (max-width: 850px) {
+  #couch-play { grid-template-columns: 100%; gap: 2rem }
+  .couch-shots { max-width: 640px; margin-inline: auto }
+}
 .link-invite {display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap;background:radial-gradient(ellipse at 75% 55%, #344bce29, transparent 65%)}
 .link-invite p {margin-bottom:0;max-width:60ch}
 @media(min-width:851px){.home-page .intro {grid-template-columns:40% 58%;column-gap:2%}}

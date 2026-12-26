@@ -67,7 +67,8 @@
     <div>
       <QIcon :name="mdiInformationOutline" aria-hidden="true" />
       <span>
-        <strong>Bring your own content.</strong> No media, games, indexers or subscriptions are included.
+        <strong>Bring your own content.</strong> No media, games, indexers or subscriptions are
+        included.
       </span>
     </div>
   </aside>
@@ -127,6 +128,7 @@ import {
   mdiMovieOpenOutline,
   mdiPlayCircleOutline,
   mdiGamepadVariantOutline,
+  mdiSofaOutline,
   mdiCloudDownloadOutline,
   mdiCogOutline,
   mdiAccountGroupOutline,
@@ -149,11 +151,12 @@ const discord = 'https://discord.gg/q2fNSBRNFC'
 const linkAccount = 'https://account.streamarr.luebke.dev/'
 const sections = [
   ['gaming', 'Game streaming', mdiGamepadVariantOutline],
+  ['couch-play', 'Couch Play', mdiSofaOutline],
   ['smart-play', 'On-demand downloads', mdiCloudDownloadOutline],
   ['library', 'Media library', mdiMovieOpenOutline],
   ['player', 'Video player', mdiPlayCircleOutline],
   ['automation', 'Library automation', mdiCogOutline],
-  ['sharing', 'Watch together', mdiAccountGroupOutline],
+  ['sharing', 'Parties', mdiAccountGroupOutline],
 ]
 const footer = [
   {

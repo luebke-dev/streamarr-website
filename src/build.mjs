@@ -37,10 +37,12 @@ async function getStars() {
 }
 const stars = await getStars()
 const core = process.env.STREAMARR_ROOT || resolve(root, '../../streamarr')
-const readme = (await readFile(resolve(core, 'README.md'), 'utf8')).replaceAll('\r\n', '\n')
-const getStarted = readme.split(/^## Get started$/m)[1]?.split(/^##+ /m)[0]
-const installCommands = getStarted?.match(/^```bash\n([\s\S]+?)\n```$/m)?.[1]
-if (!installCommands) throw new Error('Missing bash commands in Streamarr README under Get started')
+const guide = resolve(core, 'docs/docs/getting-started/installation.md')
+const installation = (await readFile(guide, 'utf8')).replaceAll('\r\n', '\n')
+const guidedSetup = installation.split(/^## Guided setup$/m)[1]?.split(/^##+ /m)[0]
+const installCommands = guidedSetup?.match(/^```bash\n([\s\S]+?)\n```$/m)?.[1]
+if (!installCommands)
+  throw new Error('Missing Bash commands in the Guided setup section of ' + guide)
 const image = base + 'assets/social-preview.png'
 const imageAlt = 'Streamarr home screen with Family Guy and a row of games and episodes to resume'
 const routes = [
@@ -48,7 +50,7 @@ const routes = [
     path: '',
     title: 'Streamarr · Self-hosted media server and game streaming',
     description:
-      'Self-host movies, TV, music, books and audiobooks with Streamarr. Stream games from one GPU to multiple players, download on demand and automate your library.',
+      'Stream movies, TV, music, books and games from your own server. Download on demand, host a party or use Couch Play for up to four players.',
   },
   {
     path: 'apps/',
@@ -112,9 +114,17 @@ try {
           operatingSystem: 'Linux',
           installUrl: base + 'getting-started/installation/',
           image,
-          screenshot: ['home', 'player', 'music', 'music-player', 'books', 'epub'].map(
-            (file) => base + 'assets/screenshots/' + file + '.jpg',
-          ),
+          screenshot: [
+            'home',
+            'player',
+            'music',
+            'music-player',
+            'books',
+            'epub',
+            'couch-local',
+            'couch-split',
+            'couch-phone',
+          ].map((file) => base + 'assets/screenshots/' + file + '.jpg'),
           sameAs: github,
           featureList: [
             'Media streaming',
@@ -124,7 +134,12 @@ try {
             'Simultaneous game streams',
             'On-demand downloads',
             'Library automation',
-            'Watch parties',
+            'Synchronized watch parties and shared game controllers',
+            'Couch Play with up to four controllers or four independent game streams',
+            'Phone controllers for Couch Play via a browser link or the Android app',
+            'PC and console game release search through configured indexers',
+            'Direct HDR playback and HDR to SDR tone mapping for H.264',
+            'Offline video, music and books on Android and desktop',
           ],
         },
       ],

@@ -1,10 +1,10 @@
 <template>
   <aside id="launchers" class="launchers" aria-labelledby="launchers-title">
-    <div class="heading">
-      <h3 id="launchers-title">{{ launchers.length }} game launchers</h3>
-      <span class="preview">Preview</span>
-    </div>
-    <p>We’re adding a launcher menu to Games. Each player signs in with their own account.</p>
+    <h3 id="launchers-title">{{ launchers.length }} game launchers</h3>
+    <p>
+      Open Games → Launchers to choose a configured launcher. Each player signs in with their own
+      account.
+    </p>
     <ul role="list">
       <li v-for="[name, icon] in launchers" :key="name">
         <QIcon :name="icon" aria-hidden="true" />
@@ -68,24 +68,9 @@ const launchers = [
   border-radius: 1.25rem;
   background: linear-gradient(115deg, #101c2c, #101326);
 }
-.heading {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.55rem 1rem;
-}
 h3 {
   font-size: clamp(1.25rem, 1.9vw, 1.65rem);
   letter-spacing: -0.035em;
-}
-.preview {
-  border: 1px solid #6fe1c550;
-  border-radius: 2rem;
-  padding: 0.12rem 0.55rem;
-  color: #81edd4;
-  background: #6fe1c50d;
-  font-size: 0.75rem;
-  font-weight: 650;
 }
 p {
   max-width: none;
@@ -138,9 +123,6 @@ em {
   }
 }
 @media (max-width: 560px) {
-  .heading {
-    gap: 0.55rem;
-  }
   h3 {
     font-size: clamp(1.1rem, 5.5vw, 1.25rem);
   }

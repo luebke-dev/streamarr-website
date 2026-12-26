@@ -3,7 +3,9 @@
     <section class="intro">
       <div>
         <span class="tag">Open source · Always free to self-host</span>
-        <h1>{{ lead }} <em>{{ emphasis }}</em></h1>
+        <h1>
+          {{ lead }} <em>{{ emphasis }}</em>
+        </h1>
         <p>
           Stream movies, series, music, books and audiobooks. Play different games at the same time
           on one GPU.
@@ -47,14 +49,20 @@
           stream a film to the TV and music to a tablet.
         </p>
         <p>
-          The current beta supports Steam, Windows games through Wine and retro games through
-          RetroArch.
+          Play Steam games, Windows games through Wine and retro games through RetroArch. Use a
+          controller, mouse and keyboard or touch controls.
+        </p>
+        <p>
+          Streamarr searches your Newznab and Torznab indexers for
+          <a class="link" href="user-guide/games/#playing-a-game">PC and console game releases</a>.
+          Choose a version for your platform. Some games need a launcher or emulator after download.
         </p>
         <small>
-          Each player gets separate controls. Stream at up to 120 FPS on supported hardware.
-          Set session limits to suit your GPU, RAM and resolution.
+          Stream at up to <strong>120 FPS</strong> on supported hardware. Set session limits to suit
+          your GPU, RAM and resolution.
         </small>
         <div class="actions">
+          <a class="link" href="#couch-play">Explore Couch Play ↓</a>
           <a class="link" href="apps/">Choose a gaming device →</a>
           <a class="link" href="#launchers">See launchers ↓</a>
         </div>
@@ -67,6 +75,56 @@
         guide="user-guide/games/"
         label="Game streaming guide"
       />
+    </section>
+    <section id="couch-play" aria-labelledby="couch-title">
+      <div>
+        <span class="tag">Couch Play</span>
+        <h2 id="couch-title">One couch. <em>Up to four players.</em></h2>
+        <p>Open <strong>Parties → Couch Play</strong> and choose how to play.</p>
+        <dl>
+          <dt>Local multiplayer</dt>
+          <dd>
+            Pick a game with local co-op or versus play. Up to four controllers share a single
+            stream.
+          </dd>
+          <dt>Split screen</dt>
+          <dd>
+            Run two to four independent streams of the same or different games on one screen. On
+            Linux with Wayland, the desktop app can put
+            <a class="link" href="user-guide/watch-parties/#multiple-monitors-on-linux"
+              >two players on each of two monitors</a
+            >.
+          </dd>
+        </dl>
+        <p class="phone-tip">
+          <a class="link" href="user-guide/watch-parties/#use-a-phone-as-a-controller"
+            >Short a controller? Use your phone.</a
+          >
+          Scan the shared QR code and open the link in your browser or the Streamarr Android app.
+          The host approves each guest. No account needed. Your phone sends gamepad input only.
+          Video and sound stay on the main screen.
+        </p>
+        <a class="link" href="user-guide/watch-parties/#couch-play-on-one-device"
+          >Set up Couch Play →</a
+        >
+      </div>
+      <div class="couch-shots">
+        <a
+          v-for="[file, label, alt, height] in couchShots"
+          :key="file"
+          :class="file"
+          :href="'assets/screenshots/' + file + '.jpg'"
+          @click.exact.prevent="show(file, label, alt)"
+        >
+          <img
+            :src="'assets/screenshots/previews/' + file + '-800.webp'"
+            width="800"
+            :height="height"
+            loading="lazy"
+            :alt="alt"
+          />
+        </a>
+      </div>
     </section>
     <section class="together" id="smart-play">
       <a
@@ -85,8 +143,12 @@
         <span class="tag">Smart Play · On-demand downloads</span>
         <h2>Missing a title? <em>Press play.</em></h2>
         <p>
-          Choose a movie, episode or song. Streamarr finds a release and starts playback as soon as
-          the download is ready. Your household can request titles right in the app.
+          Press Play on a movie, TV episode or song. Streamarr searches your indexers and starts
+          playback as soon as your downloader has enough data.
+        </p>
+        <p>
+          With a fast connection you can keep a smaller library on disk and save your
+          <a class="link" href="user-guide/favorites/">favorites</a> for the long term.
         </p>
         <a class="link" href="user-guide/streaming/#smart-play">How Smart Play works →</a>
         <small
@@ -106,8 +168,8 @@
       <span class="tag">Media library</span>
       <h2>Your whole library <em>in one search.</em></h2>
       <p>
-        Search movies, series, music, books and audiobooks together. Follow actors and artists,
-        build lists and pick up where you left off on another device.
+        Search movies, series, music, games, books and audiobooks together. Save favorites, build
+        lists across libraries and pick up where you left off on another device.
       </p>
       <Gallery
         ref="library"
@@ -125,9 +187,14 @@
       <span class="tag">Video, music &amp; EPUB reader</span>
       <h2 id="player-title">Find your <em>place.</em></h2>
       <p>
-        Preview a scene while the film keeps playing, skip an intro or jump to the next chapter.
-        Queue an album and follow synchronized lyrics, or pick up a book on another screen
-        at the page you last read.
+        Hover over the timeline to see a scene, skip an intro or jump to the next chapter. Queue an
+        album and follow synchronized lyrics, or pick up a book on another screen at the page you
+        last read.
+      </p>
+      <p>
+        Watch <a class="link" href="user-guide/streaming/#hdr-playback">HDR video</a> directly on
+        compatible displays and players. When transcoding to H.264, Streamarr can tone-map HDR to
+        SDR.
       </p>
       <Gallery
         ref="playback"
@@ -147,7 +214,8 @@
           preferred language and quality, then downloads and imports new episodes.
         </p>
         <p>
-          With <a class="link" href="#smart-play">Smart Play</a>, you can start watching while a
+          Your household can request titles in the app. With
+          <a class="link" href="#smart-play">Smart Play</a>, you can start watching while a
           compatible download is still running.
         </p>
         <a class="link" href="docs/#automate-your-library">Set up automatic downloads →</a>
@@ -160,8 +228,8 @@
         <li>
           <a href="administration/downloaders/#the-built-in-downloader-services"
             >Use built-in downloaders →</a
-          >Manage <b>Usenet</b> and <b>BitTorrent</b> in one queue. Choose your
-          services in the admin panel.
+          >Manage <b>Usenet</b> and <b>BitTorrent</b> in one queue. Choose your services in the
+          admin panel.
         </li>
         <li>
           <a href="administration/smart-collections/">Organize your library →</a>Import files with
@@ -171,22 +239,26 @@
     </section>
     <section id="sharing">
       <div class="together">
-        <a href="assets/screenshots/party.jpg" @click.exact.prevent="show('party', 'Watch parties')"
+        <a href="assets/screenshots/party.jpg" @click.exact.prevent="show('party', 'Parties')"
           ><img
             :src="'assets/screenshots/previews/party-800.webp'"
-            width="1360"
-            height="840"
-            alt="Creating a watch party and choosing who can control playback"
+            width="800"
+            height="867"
+            alt="Creating a party with a shared controller and choosing who can control playback"
             loading="lazy"
         /></a>
         <div>
-          <span class="tag">Web · Desktop · Android</span>
-          <h2>Movie night. <em>Any distance.</em></h2>
+          <span class="tag">Parties · Web, desktop &amp; Android</span>
+          <h2>Watch together. <em>Pass the controller.</em></h2>
           <p>
-            Share a six-digit code to watch together. When one person pauses, everyone stays in
-            sync. Each account keeps its own history and favorites.
+            Share an eight-character party code to watch in sync across devices. When one person
+            pauses, everyone pauses. Each account keeps its own history and favorites.
           </p>
-          <a class="link" href="user-guide/watch-parties/">Start a watch party →</a>
+          <p>
+            Join a game as a spectator, take turns with one controller or claim a free one to play
+            together in a local multiplayer game.
+          </p>
+          <a class="link" href="user-guide/watch-parties/">Start a party →</a>
         </div>
       </div>
       <div class="integrations">
@@ -195,16 +267,18 @@
           directly or let the server transcode with GPU acceleration.</a
         >
         <a href="user-guide/devices/"
-          ><strong>Cast &amp; go offline →</strong>Cast to Chromecast, AirPlay or DLNA. Save
-          permitted titles on your device for travel.</a
+          ><strong>Cast &amp; go offline →</strong>Cast to Chromecast, AirPlay or DLNA. With
+          download permission, save movies, episodes, music and supported books on Android or
+          desktop.</a
         >
         <a href="administration/user-management/"
           ><strong>Run your server →</strong>Invite people, set parental controls and manage group
           permissions. Use local accounts or OIDC sign-in.</a
         >
         <a href="administration/mcp/"
-          ><strong>Connect an assistant →</strong>Ask an MCP client to resume a show or launch a
-          game on your PC. Choose exactly what each key can do.</a
+          ><strong>Connect an assistant →</strong>Each MCP key starts with catalog access. Let an
+          assistant control devices or launch a game. Set separate permissions for game snapshots,
+          gamepad input, and keyboard and mouse controls.</a
         >
       </div>
     </section>
@@ -223,21 +297,21 @@
       <span class="tag">Guided setup · Docker Compose</span>
       <h2>Start with a Linux server.</h2>
       <p>
-        Install <a class="link" :href="release">Streamarr {{ version }}</a> on x86-64 Linux.
-        Run this in a fresh directory, then choose storage, GPUs and HTTPS settings.
+        Install <a class="link" :href="release">Streamarr {{ version }}</a> on x86-64 Linux. Run
+        this in a fresh directory, then choose storage, GPUs and HTTPS settings.
       </p>
       <div class="shell">
         <pre><code>{{ commands }}</code></pre>
         <q-btn flat no-caps class="outline" aria-live="polite" :label="copyLabel" @click="copy" />
       </div>
       <p>
-        Open the address in your terminal and enter the private setup key within 30 minutes.
-        Run the same script again to manage your server.
+        Open the address in your terminal and enter the private setup key within 30 minutes. Run the
+        same script again to manage your server.
       </p>
       <div class="actions">
         <a class="primary" href="getting-started/installation/">Installation guide</a>
         <a class="outline" href="getting-started/quick-start/">First library →</a>
-        <a class="link" href="administration/updates/#upgrading-from-beta-2">Upgrading from Beta 2?</a>
+        <a class="link" href="administration/updates/">Updating an existing server?</a>
       </div>
     </section>
   </main>
@@ -373,6 +447,26 @@ const playerShots = [
     'Reader',
     'Set your preferred text size and continue reading on another device.',
     'Alice’s Adventures in Wonderland in the EPUB reader with an illustration of the White Rabbit',
+  ],
+]
+const couchShots = [
+  [
+    'couch-local',
+    'Couch Play · Local multiplayer',
+    'Couch Play with Local multiplayer selected for four players',
+    790,
+  ],
+  [
+    'couch-split',
+    'Couch Play · Split screen',
+    'Four streams in a grid with player four choosing a different game',
+    1597,
+  ],
+  [
+    'couch-phone',
+    'Couch Play · Phone controller',
+    'Player 2 using a phone as a gamepad with touch buttons and two sticks',
+    370,
   ],
 ]
 const gamingShots = [

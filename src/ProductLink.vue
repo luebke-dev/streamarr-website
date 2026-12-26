@@ -2,7 +2,7 @@
   <main id="content">
     <section class="intro">
       <div>
-        <span class="tag">Optional service · In development</span>
+        <span class="tag">Optional service</span>
         <h1>Streamarr <em>Link</em></h1>
         <p>
           Stream movies, shows, music, audiobooks and games from home. Link relays your streams,
@@ -66,7 +66,7 @@
         </p>
       </div>
       <div>
-        <span class="tag">Preview · Encrypted backups</span>
+        <span class="tag">Encrypted backups</span>
         <h3>Keep your settings and watch history</h3>
         <p>
           Back up your accounts, preferences and library metadata on demand or every night. Your
