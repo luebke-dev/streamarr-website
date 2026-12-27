@@ -5,16 +5,42 @@
       <span>{{ Object.keys(platforms).length }} systems</span>
     </div>
     <p>
-      Run PC games on Linux, Wine or GE-Proton. Bring your own games and any required BIOS, firmware
-      or keys. Compatibility varies by title.
+      Run PC games on Linux, Wine or GE-Proton. Connect Epic Games, GOG or Amazon Games directly.
+      Bring your own games and any required BIOS, firmware or keys. Compatibility varies by title.
     </p>
     <div class="families">
-      <div v-for="{ name, icon, keys } in families" :key="name" class="family">
+      <div id="launchers" class="family pc">
+        <h4>
+          <QIcon :name="mdiMonitor" aria-hidden="true" />{{ platforms.pc.name }}
+          <a class="link" href="user-guide/games/#opening-a-launcher">
+            {{ Object.keys(launchers).length }} launchers →
+          </a>
+        </h4>
+        <ul role="list">
+          <li v-for="(name, key) in launchers" :key="key">{{ name }}</li>
+        </ul>
+        <p class="standalone">
+          <QIcon :name="mdiPirate" aria-hidden="true" />
+          <span>
+            Compatible standalone games work too. Even the ones you ‘found’ on the high seas. It’s
+            called <strong>Stream<em>arr</em></strong> for a reason.
+          </span>
+        </p>
+      </div>
+      <div
+        v-for="{ name, icon, keys } in families"
+        :key="name"
+        class="family"
+        :class="name.toLowerCase()"
+      >
         <h4><QIcon :name="icon" aria-hidden="true" />{{ name }}</h4>
         <ul role="list">
           <li v-for="key in keys" :key="key">
-            {{ platforms[key].name
-            }}<sup v-if="platforms[key].standalone" aria-label="Separate runner">*</sup>
+            <span>{{ platforms[key].name }}</span><sup
+              v-if="platforms[key].standalone"
+              aria-label="Separate runner"
+              >*</sup
+            >
           </li>
         </ul>
       </div>
@@ -37,9 +63,15 @@
 
 <script setup>
 import { QIcon } from 'quasar'
-import { mdiMicrosoftXbox, mdiNintendoSwitch, mdiSonyPlaystation } from '@quasar/extras/mdi-v7'
+import {
+  mdiMonitor,
+  mdiPirate,
+  mdiMicrosoftXbox,
+  mdiNintendoSwitch,
+  mdiSonyPlaystation,
+} from '@quasar/extras/mdi-v7'
 
-const { platforms } = __STREAMARR_GAMES__
+const { platforms, launchers } = __STREAMARR_GAMES__
 const families = [
   {
     name: 'PlayStation',
@@ -111,16 +143,18 @@ p {
 }
 .families {
   display: grid;
-  grid-template-columns: 1fr 0.85fr 1.6fr;
+  --pad: clamp(1rem, 1.6vw, 1.5rem);
+  grid-template-columns: 1.45fr 1fr 0.9fr 1.45fr;
   border-block: 1px solid #ffffff20;
   padding-block: 1.4rem;
 }
 .family {
-  padding-inline-end: 1.5rem;
+  padding-inline-end: var(--pad);
+  min-width: 0;
 }
 .family + .family {
   border-inline-start: 1px solid #ffffff20;
-  padding-inline-start: 1.5rem;
+  padding-inline-start: var(--pad);
 }
 .family:last-child {
   padding-inline-end: 0;
@@ -137,10 +171,45 @@ h4 {
   color: #90caff;
   font-size: 1.55rem;
 }
-.family:nth-child(2) .q-icon {
+.pc {
+  scroll-margin-top: 6rem;
+}
+.pc h4 {
+  flex-wrap: wrap;
+}
+.pc h4 .q-icon {
+  color: #bfb0ff;
+}
+.pc h4 a {
+  margin-left: auto;
+  font-size: 0.86rem;
+  font-weight: 550;
+  letter-spacing: 0;
+}
+.standalone {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin: 0.85rem 0 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.standalone .q-icon {
+  flex: none;
+  font-size: 1.35rem;
   color: #75e7c4;
 }
-.family:nth-child(3) .q-icon {
+.standalone strong {
+  color: #edf4ff;
+}
+.standalone em {
+  color: #75e7c4;
+}
+.xbox .q-icon {
+  color: #75e7c4;
+}
+.nintendo .q-icon {
   color: #ff9a94;
 }
 ul {
@@ -190,7 +259,22 @@ summary {
 details ul {
   margin-top: 0.8rem;
 }
-@media (max-width: 860px) {
+@media (min-width: 800px) and (max-width: 1140px) {
+  .families {
+    grid-template-columns: 1fr 0.85fr 1.5fr;
+    row-gap: 1.35rem;
+  }
+  .pc {
+    grid-column: 1 / -1;
+    padding: 0 0 1.35rem;
+    border-bottom: 1px solid #ffffff20;
+  }
+  .pc + .family {
+    border: 0;
+    padding-inline-start: 0;
+  }
+}
+@media (max-width: 799px) {
   .families {
     grid-template-columns: 1fr;
     gap: 1.35rem;
