@@ -10,6 +10,26 @@ import installer
 
 class InstallerTest(unittest.TestCase):
     version = "2026.12.0-beta.4"
+    images = {"backend", "frontend", "coordinator", "torrent", "usenet", "retro"}
+
+    def test_pins_follow_the_signed_release_not_extra_runners_on_main(self):
+        source = (
+            f"raise RuntimeError('must never execute')\nIMAGES = {tuple(self.images)!r}"
+        )
+        with patch("installer.subprocess.check_output", return_value=source) as run:
+            self.assertEqual(installer.release_images(self.version), self.images)
+            self.assertTrue(run.call_args.args[0][-1].endswith(f"?ref=v{self.version}"))
+        self.bundle(self.version)
+        with self.assertRaises(ValueError):
+            installer.stage(self.root, self.site, self.version, self.images | {"ps5"})
+        with self.assertRaises(ValueError):
+            installer.stage(self.root, self.site, self.version, self.images - {"retro"})
+
+    def test_no_missing_or_executable_image_list(self):
+        for source in ("", "IMAGES = ()", "IMAGES = list()", "IMAGES = ('a', 'a')"):
+            with patch("installer.subprocess.check_output", return_value=source):
+                with self.assertRaises(ValueError):
+                    installer.release_images(self.version)
 
     def test_calendar_order_includes_betas_and_final_releases(self):
         tags = [
@@ -51,7 +71,7 @@ class InstallerTest(unittest.TestCase):
         for name in installer.ASSETS:
             (self.root / name).write_text(f"# {name}\n")
         with (self.root / "compose.yaml").open("a") as out:
-            for kind in installer.IMAGES:
+            for kind in sorted(self.images):
                 out.write(
                     f"# /streamarr-{kind}:${{IMAGE_TAG:-{pin}@sha256:{'a' * 64}}}\n"
                 )
@@ -70,7 +90,7 @@ class InstallerTest(unittest.TestCase):
 
     def test_preserves_release_bytes(self):
         self.bundle(self.version)
-        installer.stage(self.root, self.site, self.version)
+        installer.stage(self.root, self.site, self.version, self.images)
         for name in installer.ASSETS:
             self.assertEqual(
                 (self.site / name).read_bytes(), (self.root / name).read_bytes()
@@ -90,5 +110,5 @@ class InstallerTest(unittest.TestCase):
                     if error == "inconsistent":
                         self.checksums()
                 with self.assertRaises(ValueError):
-                    installer.stage(self.root, self.site, self.version)
+                    installer.stage(self.root, self.site, self.version, self.images)
                 self.assertEqual(list(self.site.iterdir()), [])

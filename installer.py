@@ -1,5 +1,6 @@
 """Publish the signed Linux installation files from a single Streamarr release."""
 
+import ast
 import hashlib
 import re
 import shutil
@@ -7,7 +8,7 @@ import subprocess
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from tools.release.images import IMAGES, ISSUER, MANIFEST
+from tools.release.images import ISSUER, MANIFEST
 from tools.release.version import CALVER, parse
 
 REPO = "luebke-dev/streamarr"
@@ -71,7 +72,42 @@ def download(folder):
     return version
 
 
-def stage(folder, site, version):
+def release_images(version):
+    # The guide and launcher catalog follow main. The signed installer belongs
+    # to the release tag, which may have shipped a different set of runners.
+    if not CALVER.fullmatch(version):
+        raise ValueError("Invalid installer version")
+    source = subprocess.check_output(
+        [
+            "gh",
+            "api",
+            "-H",
+            "Accept: application/vnd.github.raw+json",
+            f"repos/{REPO}/contents/tools/release/images.py?ref=v{version}",
+        ],
+        text=True,
+    )
+    # Only read the literal tuple. Never execute code from a downloaded tag.
+    for node in ast.parse(source).body:
+        if isinstance(node, ast.Assign) and any(
+            isinstance(t, ast.Name) and t.id == "IMAGES" for t in node.targets
+        ):
+            images = ast.literal_eval(node.value)
+            if (
+                isinstance(images, tuple)
+                and images
+                and all(
+                    isinstance(s, str) and re.fullmatch(r"[a-z0-9-]+", s)
+                    for s in images
+                )
+                and len(set(images)) == len(images)
+            ):
+                return set(images)
+            break
+    raise ValueError(f"Missing image list for Streamarr {version}")
+
+
+def stage(folder, site, version, images):
     # Require a signed checksum for every file we ship. Other entries cover apps.
     sums = (folder / "SHA256SUMS").read_text().splitlines()
     for name in ASSETS:
@@ -96,7 +132,7 @@ def stage(folder, site, version):
             or pins.setdefault(kind, digest) != digest
         ):
             raise ValueError(f"Unexpected image pin for {kind} in Streamarr {version}")
-    if set(pins) != set(IMAGES):
+    if not images or set(pins) != images:
         raise ValueError("Incomplete Streamarr image set")
     subprocess.run(["bash", "-n", folder / "streamarr.sh"], check=True)
     for name in ASSETS:
@@ -111,5 +147,5 @@ if __name__ == "__main__":
     with TemporaryDirectory() as tmp:
         folder = Path(tmp)
         release = download(folder)
-        stage(folder, Path("site"), release)
+        stage(folder, Path("site"), release, release_images(release))
         print(f"Verified installer and Compose files for Streamarr {release}")
