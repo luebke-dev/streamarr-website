@@ -49,7 +49,7 @@
           stream a film to the TV and music to a tablet.
         </p>
         <p>
-          Play Steam games, Windows games through Wine and retro games through RetroArch. Use a
+          Play PC games through Linux or Wine and bring your own console games. Use a
           controller, mouse and keyboard or touch controls.
         </p>
         <p>
@@ -65,9 +65,11 @@
           <a class="link" href="#couch-play">Explore Couch Play ↓</a>
           <a class="link" href="apps/">Choose a gaming device →</a>
           <a class="link" href="#launchers">See launchers ↓</a>
+          <a class="link" href="#platforms">See supported platforms ↓</a>
         </div>
       </div>
       <GameLaunchers />
+      <GamePlatforms />
       <Gallery
         ref="gaming"
         name="Gaming"
@@ -357,6 +359,7 @@ import { mdiDocker, mdiHomeAssistant } from '@quasar/extras/mdi-v7'
 import { QIcon, copyToClipboard } from 'quasar'
 import DeviceScene from './DeviceScene.vue'
 import GameLaunchers from './GameLaunchers.vue'
+import GamePlatforms from './GamePlatforms.vue'
 import Gallery from './ProductGallery.vue'
 import Viewer from './ProductViewer.vue'
 import { headline } from './brand.js'

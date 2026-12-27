@@ -1,13 +1,14 @@
 <template>
   <aside id="launchers" class="launchers" aria-labelledby="launchers-title">
-    <h3 id="launchers-title">{{ launchers.length }} game launchers</h3>
+    <h3 id="launchers-title">{{ Object.keys(launchers).length }} game launchers</h3>
     <p>
-      Open Games → Launchers to choose a configured launcher. Each player signs in with their own
-      account.
+      Open <a class="link" href="user-guide/games/#opening-a-launcher">Games → Launchers</a>.
+      Connect Epic Games, GOG or Amazon Games directly, or open a launcher such as Steam or
+      Battle.net. Install a game and find it under <strong>My installed games</strong>.
     </p>
     <ul role="list">
-      <li v-for="[name, icon] in launchers" :key="name">
-        <QIcon :name="icon" aria-hidden="true" />
+      <li v-for="(name, key) in launchers" :key="key">
+        <QIcon :name="icons[key] || mdiGamepadVariantOutline" aria-hidden="true" />
         {{ name }}
       </li>
     </ul>
@@ -23,42 +24,32 @@
 
 <script setup>
 import { QIcon } from 'quasar'
-import {
-  mdiCubeOutline,
-  mdiFeather,
-  mdiPirate,
-  mdiViewCarouselOutline,
-} from '@quasar/extras/mdi-v7'
+import { mdiCubeOutline, mdiGamepadVariantOutline, mdiPirate } from '@quasar/extras/mdi-v7'
+import { fabAmazon } from '@quasar/extras/fontawesome-v6'
 import {
   siBattledotnet,
   siEa,
   siEpicgames,
   siGogdotcom,
-  siHeroicgameslauncher,
   siItchdotio,
-  siLutris,
-  siRetroarch,
   siRockstargames,
   siSteam,
   siUbisoft,
 } from 'simple-icons'
 
-const launchers = [
-  ['Steam', siSteam.path],
-  ['Battle.net', siBattledotnet.path],
-  ['GOG Galaxy', siGogdotcom.path],
-  ['Epic Games Store', siEpicgames.path],
-  ['EA app', siEa.path],
-  ['Ubisoft Connect', siUbisoft.path],
-  ['Rockstar Games Launcher', siRockstargames.path],
-  ['itch.io', siItchdotio.path],
-  ['Heroic', siHeroicgameslauncher.path],
-  ['Lutris', siLutris.path],
-  ['Prism Launcher', mdiCubeOutline],
-  ['RetroArch', siRetroarch.path],
-  ['ES-DE', mdiViewCarouselOutline],
-  ['Pegasus', mdiFeather],
-]
+const { launchers } = __STREAMARR_GAMES__
+const icons = {
+  steam: siSteam.path,
+  battlenet: siBattledotnet.path,
+  gog: siGogdotcom.path,
+  epic: siEpicgames.path,
+  amazon: fabAmazon,
+  'ea-app': siEa.path,
+  'ubisoft-connect': siUbisoft.path,
+  'rockstar-games-launcher': siRockstargames.path,
+  itchio: siItchdotio.path,
+  prismlauncher: mdiCubeOutline,
+}
 </script>
 
 <style scoped>

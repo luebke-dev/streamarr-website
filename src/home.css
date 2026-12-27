@@ -75,7 +75,7 @@ pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; min-width: 0 }
 .gaming-setup a[href="#launchers"] { display: none }
 @media (max-width: 1050px) {
   #gaming { grid-template-columns: minmax(0, 1fr) }
-  #gaming .launchers { order: 1; margin-top: 2rem }
+  #gaming .launchers { margin-top: 2rem }
   .gaming-setup p { max-width: 62ch }
   .gaming-setup a[href="#launchers"] { display: inline }
 }

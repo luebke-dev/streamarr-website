@@ -1,4 +1,5 @@
 // Static Quasar storefront. All routes render without JavaScript and hydrate independently of the media client.
+import { execFileSync } from 'node:child_process'
 import { build, createServer } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import { quasar } from '@quasar/vite-plugin'
@@ -37,6 +38,9 @@ async function getStars() {
 }
 const stars = await getStars()
 const core = process.env.STREAMARR_ROOT || resolve(root, '../../streamarr')
+const games = JSON.parse(
+  execFileSync('python3', ['-I', '-B', resolve(root, 'games.py'), core], { encoding: 'utf8' }),
+)
 const guide = resolve(core, 'docs/docs/getting-started/installation.md')
 const installation = (await readFile(guide, 'utf8')).replaceAll('\r\n', '\n')
 const guidedSetup = installation.split(/^## Guided setup$/m)[1]?.split(/^##+ /m)[0]
@@ -70,6 +74,7 @@ const config = () => ({
   configFile: false,
   publicDir: false,
   define: {
+    __STREAMARR_GAMES__: JSON.stringify(games),
     __STREAMARR_INSTALL__: JSON.stringify(installCommands),
     __STREAMARR_GITHUB__: JSON.stringify({ url: github, stars, version, release }),
   },

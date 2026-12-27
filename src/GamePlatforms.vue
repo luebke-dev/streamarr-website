@@ -1,0 +1,207 @@
+<template>
+  <div id="platforms" class="platforms" aria-labelledby="platforms-title">
+    <div class="heading">
+      <h3 id="platforms-title">Supported platforms</h3>
+      <span>{{ Object.keys(platforms).length }} systems</span>
+    </div>
+    <p>
+      Run PC games on Linux, Wine or GE-Proton. Bring your own games and any required BIOS, firmware
+      or keys. Compatibility varies by title.
+    </p>
+    <div class="families">
+      <div v-for="{ name, icon, keys } in families" :key="name" class="family">
+        <h4><QIcon :name="icon" aria-hidden="true" />{{ name }}</h4>
+        <ul role="list">
+          <li v-for="key in keys" :key="key">
+            {{ platforms[key].name
+            }}<sup v-if="platforms[key].standalone" aria-label="Separate runner">*</sup>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <p class="note">
+      <strong>*</strong> These systems have
+      <a class="link" href="administration/game-streaming/#standalone-emulators"
+        >dedicated runner images</a
+      >. Switch 2 supports NRO homebrew. PS5 support is limited to compatible ELF and ZAR files. The
+      other consoles use RetroArch.
+    </p>
+    <details>
+      <summary>Show {{ others.length }} more systems, including Sega, Atari and Neo Geo</summary>
+      <ul role="list">
+        <li v-for="key in others" :key="key">{{ platforms[key].name }}</li>
+      </ul>
+    </details>
+  </div>
+</template>
+
+<script setup>
+import { QIcon } from 'quasar'
+import { mdiMicrosoftXbox, mdiNintendoSwitch, mdiSonyPlaystation } from '@quasar/extras/mdi-v7'
+
+const { platforms } = __STREAMARR_GAMES__
+const families = [
+  {
+    name: 'PlayStation',
+    icon: mdiSonyPlaystation,
+    keys: ['psx', 'ps2', 'ps3', 'ps4', 'ps5', 'psp', 'vita'],
+  },
+  {
+    name: 'Xbox',
+    icon: mdiMicrosoftXbox,
+    keys: ['xbox', 'xbox360', 'xboxone', 'xboxseries'],
+  },
+  {
+    name: 'Nintendo',
+    icon: mdiNintendoSwitch,
+    keys: [
+      'switch',
+      'switch2',
+      'wiiu',
+      'wii',
+      'gamecube',
+      'n64',
+      'snes',
+      'nes',
+      '3ds',
+      'dsi',
+      'ds',
+      'gba',
+      'gbc',
+      'gb',
+      'virtualboy',
+      'gamewatch',
+      'pokemini',
+    ],
+  },
+]
+const shown = new Set(['pc', ...families.flatMap(({ keys }) => keys)])
+const others = Object.keys(platforms).filter((key) => !shown.has(key))
+</script>
+
+<style scoped>
+.platforms {
+  grid-column: 1 / -1;
+  margin-top: clamp(2.2rem, 5vw, 4rem);
+  scroll-margin-top: 6rem;
+}
+.heading,
+h4 {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+.heading {
+  flex-wrap: wrap;
+  gap: 0.65rem 1rem;
+}
+.heading span {
+  color: #8ed3ff;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+h3 {
+  font-size: clamp(1.45rem, 2.6vw, 2rem);
+  letter-spacing: -0.035em;
+}
+p {
+  max-width: none;
+  margin: 0.8rem 0 1.4rem;
+  font-size: 1rem;
+}
+.families {
+  display: grid;
+  grid-template-columns: 1fr 0.85fr 1.6fr;
+  border-block: 1px solid #ffffff20;
+  padding-block: 1.4rem;
+}
+.family {
+  padding-inline-end: 1.5rem;
+}
+.family + .family {
+  border-inline-start: 1px solid #ffffff20;
+  padding-inline-start: 1.5rem;
+}
+.family:last-child {
+  padding-inline-end: 0;
+}
+h4 {
+  margin: 0 0 0.75rem;
+  color: #f5f8ff;
+  font-size: 1.1rem;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+}
+.q-icon {
+  color: #90caff;
+  font-size: 1.55rem;
+}
+.family:nth-child(2) .q-icon {
+  color: #75e7c4;
+}
+.family:nth-child(3) .q-icon {
+  color: #ff9a94;
+}
+ul {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.15rem;
+  overflow: hidden;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  color: #c9d4e4;
+  font-size: 0.96rem;
+  line-height: 1.85;
+}
+li {
+  position: relative;
+  white-space: nowrap;
+}
+li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: -0.66rem;
+  top: 50%;
+  width: 0.18rem;
+  height: 0.18rem;
+  border-radius: 50%;
+  background: #74899d;
+}
+sup {
+  line-height: 0;
+}
+sup,
+.note strong {
+  color: #72e8c9;
+  font-weight: 700;
+}
+.note {
+  font-size: 0.9rem;
+  margin-block: 1rem;
+}
+summary {
+  color: #91d6ff;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 0.98rem;
+}
+details ul {
+  margin-top: 0.8rem;
+}
+@media (max-width: 860px) {
+  .families {
+    grid-template-columns: 1fr;
+    gap: 1.35rem;
+  }
+  .family,
+  .family + .family {
+    border: none;
+    padding: 0;
+  }
+  h4 {
+    margin-bottom: 0.35rem;
+  }
+}
+</style>
