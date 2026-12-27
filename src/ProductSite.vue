@@ -132,6 +132,7 @@ import {
   mdiCloudDownloadOutline,
   mdiCogOutline,
   mdiAccountGroupOutline,
+  mdiHomeAssistant,
 } from '@quasar/extras/mdi-v7'
 import Home from './ProductHome.vue'
 import Link from './ProductLink.vue'
@@ -157,6 +158,7 @@ const sections = [
   ['player', 'Video player', mdiPlayCircleOutline],
   ['automation', 'Library automation', mdiCogOutline],
   ['sharing', 'Parties', mdiAccountGroupOutline],
+  ['home-assistant', 'Home Assistant', mdiHomeAssistant],
 ]
 const footer = [
   {

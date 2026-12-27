@@ -282,6 +282,40 @@
         >
       </div>
     </section>
+    <section id="home-assistant" class="automation" aria-labelledby="home-assistant-title">
+      <div>
+        <span class="tag">Home Assistant</span>
+        <h2 id="home-assistant-title">Press play. <em>Dim the lights.</em></h2>
+        <p>
+          Each Streamarr device becomes a media player in Home Assistant. Use its state to dim the
+          lights when a movie starts and bring them back up when you pause.
+        </p>
+        <div class="actions">
+          <a
+            class="primary"
+            href="https://my.home-assistant.io/redirect/hacs_repository/?owner=luebke-dev&amp;repository=streamarr-home-assistant&amp;category=integration"
+            ><QIcon :name="mdiHomeAssistant" aria-hidden="true" />Install via HACS</a
+          >
+          <a class="link" href="user-guide/home-assistant/">Setup guide →</a>
+        </div>
+      </div>
+      <ol class="workflow">
+        <li>
+          <a href="user-guide/home-assistant/#browse-and-play">Pick a title →</a>
+          Search your local library or choose an episode, album or playlist from your dashboard.
+        </li>
+        <li>
+          <a href="user-guide/home-assistant/#transfer-playback">Switch rooms →</a>
+          Move a movie, episode or song to another device. The first player pauses when the next one
+          takes over.
+        </li>
+        <li>
+          <a href="user-guide/home-assistant/#automation-ideas">Use game status →</a>
+          Turn on a desk light when you start playing. The optional sensor tells active games apart
+          from parked sessions.
+        </li>
+      </ol>
+    </section>
     <section class="link-invite">
       <div>
         <span class="tag">Streamarr Link · Optional</span>
@@ -319,7 +353,7 @@
 </template>
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
-import { mdiDocker } from '@quasar/extras/mdi-v7'
+import { mdiDocker, mdiHomeAssistant } from '@quasar/extras/mdi-v7'
 import { QIcon, copyToClipboard } from 'quasar'
 import DeviceScene from './DeviceScene.vue'
 import GameLaunchers from './GameLaunchers.vue'
