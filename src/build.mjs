@@ -134,7 +134,7 @@ try {
             'Simultaneous game streams',
             'On-demand downloads',
             'Library automation',
-            'Home Assistant integration for media players, playback transfers and game status',
+            'Home Assistant media players with artwork, music queues, playback transfers and game controls',
             'Synchronized watch parties and shared game controllers',
             'Couch Play with up to four controllers or four independent game streams',
             'Phone controllers for Couch Play via a browser link or the Android app',

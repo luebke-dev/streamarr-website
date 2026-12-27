@@ -276,9 +276,9 @@
           permissions. Use local accounts or OIDC sign-in.</a
         >
         <a href="administration/mcp/"
-          ><strong>Connect an assistant →</strong>Each MCP key starts with catalog access. Let an
-          assistant control devices or launch a game. Set separate permissions for game snapshots,
-          gamepad input, and keyboard and mouse controls.</a
+          ><strong>Connect an assistant →</strong>Sign in through your browser or use a
+          personal MCP key. Choose whether your assistant can control players, start games, see
+          game snapshots or send gamepad, keyboard and mouse input.</a
         >
       </div>
     </section>
@@ -287,8 +287,8 @@
         <span class="tag">Home Assistant</span>
         <h2 id="home-assistant-title">Press play. <em>Dim the lights.</em></h2>
         <p>
-          Each Streamarr device becomes a media player in Home Assistant. Use its state to dim the
-          lights when a movie starts and bring them back up when you pause.
+          Connect your account in the browser. Each device becomes a Home Assistant media player.
+          Dim the lights when a film starts and bring them back up when you pause.
         </p>
         <div class="actions">
           <a
@@ -302,17 +302,17 @@
       <ol class="workflow">
         <li>
           <a href="user-guide/home-assistant/#browse-and-play">Pick a title →</a>
-          Search your local library or choose an episode, album or playlist from your dashboard.
+          Browse covers, start an album and change the play queue, shuffle or repeat from your dashboard.
         </li>
         <li>
           <a href="user-guide/home-assistant/#transfer-playback">Switch rooms →</a>
-          Move a movie, episode or song to another device. The first player pauses when the next one
-          takes over.
+          Continue a film, episode, song or audiobook on another device. The first player pauses
+          once the second starts playing.
         </li>
         <li>
-          <a href="user-guide/home-assistant/#automation-ideas">Use game status →</a>
-          Turn on a desk light when you start playing. The optional sensor tells active games apart
-          from parked sessions.
+          <a href="user-guide/home-assistant/#start-or-end-a-game">Control your games →</a>
+          Start an installed game on your PC, tell active sessions from parked ones or end a session
+          after saving. You choose which actions to allow.
         </li>
       </ol>
     </section>
