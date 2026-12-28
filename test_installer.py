@@ -25,6 +25,13 @@ class InstallerTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             installer.stage(self.root, self.site, self.version, self.images - {"retro"})
 
+    def test_build_parent_needs_no_pin_but_every_runner_still_does(self):
+        self.bundle(self.version)
+        published = self.images | {"runner-base"}
+        installer.stage(self.root, self.site, self.version, published)
+        with self.assertRaisesRegex(ValueError, "Incomplete Streamarr image set"):
+            installer.stage(self.root, self.site, self.version, published | {"runner-wine"})
+
     def test_no_missing_or_executable_image_list(self):
         for source in ("", "IMAGES = ()", "IMAGES = list()", "IMAGES = ('a', 'a')"):
             with patch("installer.subprocess.check_output", return_value=source):

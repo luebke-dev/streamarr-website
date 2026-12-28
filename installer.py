@@ -132,7 +132,9 @@ def stage(folder, site, version, images):
             or pins.setdefault(kind, digest) != digest
         ):
             raise ValueError(f"Unexpected image pin for {kind} in Streamarr {version}")
-    if not images or set(pins) != images:
+    # runner-base is a published build parent. Compose only runs its children.
+    runtime_images = images - {"runner-base"}
+    if not runtime_images or set(pins) != runtime_images:
         raise ValueError("Incomplete Streamarr image set")
     subprocess.run(["bash", "-n", folder / "streamarr.sh"], check=True)
     for name in ASSETS:
