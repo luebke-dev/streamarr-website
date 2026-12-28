@@ -203,6 +203,10 @@ for (const { path } of routes) {
 await writeFile(map, xml)
 await writeFile(map + '.gz', gzipSync(xml))
 
+// The public Play privacy and account removal page is self-contained.
+await mkdir(resolve(out, 'android-privacy'), { recursive: true })
+await copyFile(resolve(root, 'android-privacy.html'), resolve(out, 'android-privacy/index.html'))
+
 // Only inject into published pages, including the guides. Skip errors and previews.
 await copyFile(resolve(root, 'analytics.js'), resolve(out, 'assets/analytics.js'))
 const counter = '<script defer src="/assets/analytics.js"></script>'

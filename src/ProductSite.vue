@@ -126,13 +126,10 @@ import {
   mdiClose,
   mdiChevronDown,
   mdiMovieOpenOutline,
-  mdiPlayCircleOutline,
   mdiGamepadVariantOutline,
   mdiSofaOutline,
   mdiCloudDownloadOutline,
-  mdiCogOutline,
   mdiAccountGroupOutline,
-  mdiHomeAssistant,
 } from '@quasar/extras/mdi-v7'
 import Home from './ProductHome.vue'
 import Link from './ProductLink.vue'
@@ -151,14 +148,11 @@ const repoLabel =
 const discord = 'https://discord.gg/q2fNSBRNFC'
 const linkAccount = 'https://account.streamarr.luebke.dev/'
 const sections = [
+  ['library', 'Library and player', mdiMovieOpenOutline],
+  ['automation', 'On-demand downloads', mdiCloudDownloadOutline],
   ['gaming', 'Game streaming', mdiGamepadVariantOutline],
-  ['couch-play', 'Couch Play', mdiSofaOutline],
-  ['smart-play', 'On-demand downloads', mdiCloudDownloadOutline],
-  ['library', 'Media library', mdiMovieOpenOutline],
-  ['player', 'Video player', mdiPlayCircleOutline],
-  ['automation', 'Library automation', mdiCogOutline],
-  ['sharing', 'Parties', mdiAccountGroupOutline],
-  ['home-assistant', 'Home Assistant', mdiHomeAssistant],
+  ['couch-play', 'Couch Play and parties', mdiSofaOutline],
+  ['connections', 'Connections and access', mdiAccountGroupOutline],
 ]
 const footer = [
   {
@@ -166,6 +160,7 @@ const footer = [
     links: [
       ['Features', root + '#library'],
       ['Apps', root + 'apps/'],
+      ['Android privacy', root + 'android-privacy/'],
       ['Install server', root + '#install'],
     ],
   },
@@ -215,7 +210,7 @@ function track() {
 onMounted(() => {
   document.addEventListener('pointerdown', outside)
   if (props.page === 'home') {
-    targets = [...document.querySelectorAll('main section[id],#smart-play')]
+    targets = [...document.querySelectorAll('main section[id]')]
     track()
     window.addEventListener('scroll', track, { passive: true })
   }

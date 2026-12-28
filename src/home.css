@@ -3,8 +3,20 @@
 body { color:inherit; font:inherit; margin: 0; background: transparent }
 main,footer {width:var(--width);margin:auto}
 .actions,.shell{display:flex;align-items:center;gap:.9rem}
-#library,#player{position:relative}
-.anchor{position:absolute;top:0}
+.anchor { position: absolute; top: 0 }
+#library, #automation, #couch-play, #connections { position: relative; border-top: 1px solid #ffffff16 }
+.home-page main > section:not(.intro) { padding-block: clamp(2.6rem, 5vw, 4.75rem) }
+.library-intro { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 5% }
+.library-intro p { margin: 0; max-width: 55ch }
+.gallery-switch { display: inline-flex; gap: .3rem; padding: .3rem; margin-block: 1.5rem; border: 1px solid #ffffff24; background: #101725; border-radius: .9rem }
+.gallery-switch a { border-radius: .63rem; padding: .42rem 1rem; font-weight: 600; color: #b2bfd2 }
+.gallery-switch a[aria-current="true"] { color: #fff; background: #2257d3 }
+.gallery-switch a:hover { color: #fff }
+#library.is-playing .gallery-screen { aspect-ratio: 16 / 9 }
+@media (max-width: 850px) {
+  .library-intro { grid-template-columns: 1fr; gap: .75rem }
+  .gallery-switch a { padding-inline: .75rem }
+}
 
 .intro .tag{display:inline-flex;align-items:center;gap:.65rem;letter-spacing:.13em;color:#9aceff;font-size:.73rem}
 .intro .tag:before{content:'';width:.48rem;height:.48rem;background:#56ddc7;border-radius:50%;box-shadow:0 0 14px #35f0d7aa}
@@ -71,14 +83,12 @@ pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; min-width: 0 }
 #gaming .gallery, #gaming .gallery-info { grid-column: 1 / -1 }
 #gaming .gallery { margin-top: 2rem }
 .gaming-setup p { max-width: 52ch; margin-block: 1.15rem }
-.gaming-setup small { margin: 0 0 .6rem }
 @media (max-width: 1050px) {
   #gaming { grid-template-columns: minmax(0, 1fr) }
   .gaming-setup p { max-width: 62ch }
 }
 .gallery { display: grid; grid-template-columns: minmax(0, 2.35fr) minmax(305px, 1fr); align-items: center; gap: 2.5% }
 .gallery-screen { display: grid; position: relative; aspect-ratio: 1360 / 840; background: #030609; border-radius: 1.2rem; cursor: zoom-in }
-#player .gallery-screen { aspect-ratio: 16 / 9 }
 .gallery-screen img { position: absolute; height: 100%; object-fit: contain }
 .gallery-screen:is(:hover, :focus-visible) img { border-color: #83ceff }
 .gallery-options { display: grid; gap: .45rem }
@@ -126,19 +136,11 @@ pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; min-width: 0 }
   .intro p { margin: 1rem 0 1.3rem }
   .intro small { margin-top: .65rem }
 }
-#sharing { border-top: 1px solid #ffffff16 }
-#sharing .together > a { width: min(100%, 440px); margin-inline: auto }
-#library p, #player p, #sharing p { max-width: 64ch }
 h3 { font-weight:700; margin: 0; font-size: clamp(1.9rem, 3vw, 2.85rem); line-height: 1.1; letter-spacing: -.045em; text-wrap: balance }
-.together { display: grid; grid-template-columns: 1fr 1fr; gap: 7%; align-items: center; margin-top: clamp(3rem, 6vw, 6rem) }
-#smart-play, #library, #player, #couch-play, .link-invite {border-top:1px solid #ffffff16}
 #couch-play { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 5%; align-items: center }
-#couch-play h2, #sharing h2 { text-wrap: balance }
+#couch-play h2 { text-wrap: balance }
 #couch-play h2 em { display: block }
 #couch-play p { margin: 1.2rem 0; max-width: 56ch }
-#couch-play strong, #couch-play dt { color: #f5f8ff; font-weight: 650 }
-#couch-play dt { margin-top: 1rem; font-size: 1.1rem }
-#couch-play dd { margin: .25rem 0 0; color: #b2bfd2; max-width: 56ch }
 #couch-play .phone-tip { font-size: 1rem; border-top: 1px solid #ffffff20; padding-top: 1.2rem }
 .couch-shots { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: center; gap: clamp(.65rem, 1.5vw, 1.3rem); background: radial-gradient(ellipse at center, #18357a70, transparent 70%) }
 .couch-shots a { cursor: zoom-in; min-width: 0 }
@@ -149,8 +151,6 @@ h3 { font-weight:700; margin: 0; font-size: clamp(1.9rem, 3vw, 2.85rem); line-he
   #couch-play { grid-template-columns: 100%; gap: 2rem }
   .couch-shots { max-width: 640px; margin-inline: auto }
 }
-.link-invite {display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap;background:radial-gradient(ellipse at 75% 55%, #344bce29, transparent 65%)}
-.link-invite p {margin-bottom:0;max-width:60ch}
 @media(min-width:851px){.home-page .intro {grid-template-columns:40% 58%;column-gap:2%}}
 .home-page .intro h1 {font-size:clamp(2.5rem,4.85vw,4.5rem)}
 .home-page .intro em {display:block;max-width:14ch}
@@ -159,7 +159,6 @@ h3 { font-weight:700; margin: 0; font-size: clamp(1.9rem, 3vw, 2.85rem); line-he
   .home-page .intro .tag {letter-spacing:.08em;font-size:.68rem}
 }
 @media(max-width:360px){.home-page .intro .q-icon{display:none}}
-.together { margin-top: 0 }
 .workflow { list-style: none; padding: 0; margin: 0; counter-reset: step }
 .workflow li { counter-increment: step; position: relative; color: #b2bfd2; padding: 0 0 1.8rem 4rem }
 .workflow li:last-child { padding-bottom: 0 }
@@ -169,7 +168,7 @@ h3 { font-weight:700; margin: 0; font-size: clamp(1.9rem, 3vw, 2.85rem); line-he
 .workflow a:hover { text-decoration: underline }
 .workflow b { color: white }
 .integrations { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem }
-#sharing .integrations { margin-top: 3rem }
+#connections .integrations { margin-top: 1.8rem }
 .integrations a { border-top: 1px solid #ffffff26; padding-top: 1rem; color: #b2bfd2; font-weight: 400 }
 .integrations strong { display: block; color: #88d4ff; margin-bottom: .4rem }
 .integrations a:hover strong { text-decoration: underline }
@@ -180,14 +179,11 @@ h3 { font-weight:700; margin: 0; font-size: clamp(1.9rem, 3vw, 2.85rem); line-he
   .integrations { grid-template-columns: 100% }
 }
 @media (max-width: 850px) {
-  .together { grid-template-columns: 100%; gap: 1.5rem }
-  .together div { grid-row: 1 }
   .gallery-screen { min-width: 0 }
 }
 :focus-visible { outline: 3px solid #88d4ff; outline-offset: 3px }
 .skip { position: fixed; top: -8rem; left: 1rem; background: #070b13; padding: 1rem; z-index: 12 }
 .skip:focus { top: 1rem }
-.together > a { display: block; cursor: zoom-in }
 .gallery-screen:after { content: '⤢'; position: absolute; top: .7rem; right: .7rem; color: white; font-size: 1.25rem; line-height: 1.6; text-align: center; width: 2rem; background: #070b13cf; border-radius: 50%; pointer-events: none }
 .gallery-screen img, #viewer img { touch-action: pan-y pinch-zoom }
 #viewer { padding: 0; border: 0; background: transparent; color: white; width: min(96vw, 1900px); max-width: none; max-height: 100dvh }

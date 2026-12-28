@@ -1,9 +1,12 @@
 <template>
-  <div id="platforms" class="platforms" aria-labelledby="platforms-title">
-    <div class="heading">
+  <details id="platforms" class="platforms" aria-labelledby="platforms-title">
+    <summary class="heading">
       <h3 id="platforms-title">Supported platforms</h3>
-      <span>{{ Object.keys(platforms).length }} systems</span>
-    </div>
+      <span
+        >{{ Object.keys(platforms).length }} systems ·
+        {{ Object.keys(launchers).length }} launchers</span
+      >
+    </summary>
     <p>
       Run PC games on Linux, Wine or GE-Proton. Connect Epic Games, GOG or Amazon Games directly.
       Bring your own games and any required BIOS, firmware or keys. Compatibility varies by title.
@@ -58,7 +61,7 @@
         <li v-for="key in others" :key="key">{{ platforms[key].name }}</li>
       </ul>
     </details>
-  </div>
+  </details>
 </template>
 
 <script setup>
@@ -114,7 +117,7 @@ const others = Object.keys(platforms).filter((key) => !shown.has(key))
 <style scoped>
 .platforms {
   grid-column: 1 / -1;
-  margin-top: clamp(2.2rem, 5vw, 4rem);
+  margin-top: 1.65rem;
   scroll-margin-top: 6rem;
 }
 .heading,
@@ -125,7 +128,33 @@ h4 {
 }
 .heading {
   flex-wrap: wrap;
-  gap: 0.65rem 1rem;
+  gap: 0.45rem 1rem;
+  padding: 1.15rem 3.25rem 1.15rem 1.3rem;
+  position: relative;
+  list-style: none;
+  cursor: pointer;
+  background: #10192c;
+  border: 1px solid #ffffff20;
+  border-radius: 1rem;
+}
+.heading:hover {
+  border-color: #88d4ff99;
+}
+.heading::-webkit-details-marker {
+  display: none;
+}
+.heading::after {
+  content: '+';
+  position: absolute;
+  right: 1.4rem;
+  color: #88d4ff;
+  font-size: 1.6rem;
+}
+details[open] .heading::after {
+  content: '−';
+}
+#launchers {
+  scroll-margin-top: 2rem;
 }
 .heading span {
   color: #8ed3ff;

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="How Streamarr for Android handles your data, who runs your server and how to delete your account."
+    />
+    <title>Privacy policy for Streamarr on Android</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font:
+          1.05rem/1.65 system-ui,
+          sans-serif;
+        background: #070a13;
+        color: #d7e1ef;
+      }
+      body {
+        max-width: 46rem;
+        margin: auto;
+        padding: 2rem 6% 6rem;
+        overflow-wrap: anywhere;
+      }
+      a {
+        color: #8ed3ff;
+        text-underline-offset: 0.18em;
+      }
+      h1,
+      h2 {
+        color: white;
+        line-height: 1.15;
+        margin: 2em 0 0.6em;
+        letter-spacing: -0.025em;
+      }
+      h1 {
+        font-size: clamp(2rem, 6vw, 3.3rem);
+        margin-top: 1.2em;
+        max-width: 18ch;
+      }
+      li {
+        margin-block: 0.7rem;
+      }
+      small {
+        color: #b2bfd2;
+      }
+      :target {
+        scroll-margin-top: 2em;
+      }
+    </style>
+  </head>
+  <body>
+    <header><a href="/">Streamarr</a> / Android</header>
+    <main>
+      <h1>Privacy policy for Streamarr on Android</h1>
+      <small>Effective 28 December 2026</small>
+      <p>
+        Streamarr is a client for a media server you choose. This policy covers the Android app
+        published by the Streamarr project (luebke-dev), package <code>dev.luebke.streamarr</code>.
+        For privacy questions or requests, email
+        <a href="mailto:streamarr@luebke.dev">streamarr@luebke.dev</a>.
+      </p>
+      <p><a href="#delete-account">Delete your account and data</a></p>
+
+      <h2>Who receives your data</h2>
+      <p>
+        You or the administrator who invited you operate the server. That operator manages accounts,
+        decides which features and providers are enabled and sets retention rules. Ask them about
+        their privacy practices before connecting. The project does not automatically receive a copy
+        of your self-hosted library.
+      </p>
+      <ul>
+        <li>
+          <strong>Sign-in and security.</strong> The app sends your sign-in details, device
+          identifier, app version and connection information to the server for authentication,
+          device management and security. With single sign-on, the configured identity provider
+          handles sign-in. Servers and network services can see connection addresses and times.
+        </li>
+        <li>
+          <strong>Library and activity.</strong> Searches, profile information, favorites, lists,
+          requests, playback history, progress, active time and device capabilities help the server
+          find content, resume playback and provide statistics. Administrators can see user
+          activity. The server may query external metadata, search or media providers using titles
+          or identifiers. Optional server integrations can receive data needed for their configured
+          tasks.
+        </li>
+        <li>
+          <strong>Sharing.</strong> Parties, casting, remote control and game streaming exchange
+          session details, media, display names or controller input with the selected devices, hosts
+          and participants. A linked service can access data and perform actions within the
+          permissions you grant. If you connect a game store, its login happens on the gaming host.
+          Its administrator may have access to the signed-in session.
+        </li>
+        <li>
+          <strong>On your device.</strong> The app stores server addresses, session credentials,
+          settings, cached artwork and any offline files you choose to save. It connects to your
+          server over HTTPS. Only connect to servers and certificates you trust.
+        </li>
+      </ul>
+
+      <h2>Optional permissions and notifications</h2>
+      <p>
+        The camera can scan a QR code. When you choose to broadcast a game, camera and microphone
+        input you enable can be sent with the broadcast to the configured streaming service and its
+        audience. Nearby device access can report the battery level of a connected controller.
+        Android also supports media controls and playback in the background. Manage access in
+        Android Settings under Apps → Streamarr → Permissions or Notifications.
+      </p>
+      <p>
+        The Google Play build uses Firebase Cloud Messaging for notifications. The app can register
+        on sign-in. Google processes an installation ID and a registration token to deliver
+        messages. For servers using the Streamarr push bridge, the bridge receives the destination
+        token and checks the server registration. The app requests playback details from your
+        server. Google's
+        <a href="https://firebase.google.com/support/privacy">Firebase privacy information</a>
+        describes its data processing and retention. The direct Android build uses a server
+        connection for notifications.
+      </p>
+      <p>
+        If your server uses Streamarr Link, its connection services can handle server identifiers,
+        routing, connection times and traffic volumes to provide remote access and enforce usage
+        limits. The Android app does not sell personal data or use advertising trackers.
+      </p>
+
+      <h2 id="delete-account">Delete your account and data</h2>
+      <ol>
+        <li>
+          Sign in to the server in Streamarr on Android or in its web app. Open your profile menu,
+          choose <strong>Settings → Security → Delete account</strong> and confirm. On multiple
+          servers, repeat for each account. The last administrator must appoint another
+          administrator first.
+        </li>
+        <li>
+          If you cannot sign in, contact the administrator of the server you joined. Identify your
+          account and request deletion of your account and associated data. For assistance, or to
+          request deletion of data held by the Streamarr project,
+          <a href="mailto:streamarr@luebke.dev?subject=Streamarr%20data%20deletion"
+            >email Streamarr</a
+          >. Never send passwords, login links or keys.
+        </li>
+        <li>
+          Remove offline copies in Downloads. To remove remaining app data, clear Streamarr storage
+          in Android Settings. Shared media on the server stays available to its other users.
+        </li>
+      </ol>
+      <p>
+        Account deletion removes the server account and linked personal records such as preferences
+        and favorites. The server operator controls any retained backups, security logs and records
+        subject to legal obligations. Ask the operator for their deletion schedule. The same contact
+        can help you request access, correction or deletion of individual records without closing
+        your account.
+      </p>
+      <p>
+        A separate Link account, identity provider, game store or other third-party account has its
+        own deletion process. Deleting a self-hosted account does not close those accounts. Contact
+        <a href="mailto:streamarr@luebke.dev">streamarr@luebke.dev</a> for Link or push service
+        requests.
+      </p>
+    </main>
+  </body>
+</html>
