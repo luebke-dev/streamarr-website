@@ -83,9 +83,13 @@
         <span class="tag">On-demand downloads</span>
         <h2 id="automation-title">Missing a title? <em>Press play.</em></h2>
         <p>
-          With your own indexers, Streamarr can fetch movies, episodes and music when you press
-          play. Start watching during a compatible download. A fast connection lets you save disk
-          space for your favorites.
+          Search everything your indexers offer and keep only your favorites on disk. When you press
+          play, Streamarr downloads the movie, episode or song you’ve picked.
+        </p>
+        <p>
+          If your connection is fast enough to stay ahead of playback, you can start watching
+          supported videos while they download. That way, you don’t have to store every movie or
+          episode in advance.
         </p>
         <a class="link" href="docs/#automate-your-library">Set up library automation →</a>
       </div>
