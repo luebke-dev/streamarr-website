@@ -28,12 +28,31 @@
         <small v-if="client.id === 'desktop'">
           The app checks for signed updates compatible with your server and asks before installing.
         </small>
+        <div v-if="client.id === 'android'" class="play-beta">
+          <h3>Google Play beta</h3>
+          <p>Use the same Google account for both steps and on your phone or tablet.</p>
+          <ol>
+            <li>
+              <a class="link" href="https://groups.google.com/g/streamarr-android-beta"
+                >Join the public test group&nbsp;<span aria-hidden="true">↗</span></a
+              >
+            </li>
+            <li>
+              <a class="link" href="https://play.google.com/apps/testing/dev.luebke.streamarr"
+                >Join the beta on Google Play&nbsp;<span aria-hidden="true">↗</span></a
+              >
+            </li>
+          </ol>
+        </div>
         <div class="actions">
           <a class="primary" :href="client.href"
             >{{ client.action }} {{ client.href.startsWith('https://') ? '↗' : '→' }}</a
           >
           <a class="link" :href="client.guide">{{ client.label }} →</a>
         </div>
+        <small v-if="client.id === 'android'">
+          GitHub offers Direct and Firebase APKs for {{ version }}.
+        </small>
       </div>
       <a
         :href="'../assets/screenshots/' + client.shot + '.jpg'"
@@ -79,7 +98,7 @@ const clients = [
     id: 'android',
     icon: mdiAndroid,
     title: 'Android',
-    status: `${version} · Direct or Firebase`,
+    status: 'Phones and tablets',
     copy: 'Play with touch controls or a gamepad while a show runs in the corner. With download permission, save movies, episodes, music and supported books offline. You can also download upcoming episodes automatically on unmetered Wi-Fi.',
     href: release,
     action: 'Get the signed APK',
@@ -130,6 +149,39 @@ const clients = [
 }
 .client > a {
   cursor: zoom-in;
+}
+.play-beta {
+  border-block: 1px solid #ffffff1a;
+  padding: 1.25rem 0 0.75rem;
+  margin-bottom: 1.5rem;
+}
+.play-beta h3 {
+  font-size: 1.25rem;
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+.play-beta p {
+  font-size: 1rem;
+  margin: 0.45rem 0 0.6rem;
+}
+.play-beta ol {
+  padding-left: 1.5rem;
+  margin: 0;
+}
+.play-beta li::marker {
+  color: #b2bfd2;
+  font-weight: 600;
+}
+.play-beta a {
+  display: block;
+  width: fit-content;
+  padding-block: 0.65rem;
+  line-height: 1.45;
+}
+.play-beta a:is(:hover, :focus-visible) {
+  text-decoration: underline;
 }
 @media (max-width: 850px) {
   .client,
